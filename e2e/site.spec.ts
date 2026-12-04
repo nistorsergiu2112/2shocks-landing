@@ -21,15 +21,20 @@ test("loopback preview loads interactive scripts and responds to controls", asyn
   expect(blockedScripts).toEqual([]);
 });
 
-test("home presents Android availability and keeps iOS coming soon", async ({ page }) => {
+test("home links to Android and UK iPhone downloads", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Your motorbike’s service book,");
-  await expect(page.getByLabel("App Store — coming soon").first()).toBeVisible();
+  for (const section of [page.locator("main section").first(), page.locator("#launch"), page.locator("footer")]) {
+    const appStore = section.getByRole("link", { name: "Download on the App Store UK only" });
+    await expect(appStore).toBeVisible();
+    await expect(appStore).toHaveAttribute("href", "https://apps.apple.com/gb/app/2shocks-motorbike-maintenance/id6823775741");
+    await expect(section.getByRole("link", { name: "Get it on Google Play" })).toBeVisible();
+  }
   await expect(page.getByRole("link", { name: /Ask us a question/ })).toHaveAttribute("href", "mailto:info@2shocks.com");
   const downloads = page.getByRole("link", { name: "Get it on Google Play", exact: true });
   expect(await downloads.count()).toBeGreaterThanOrEqual(5);
   for (const link of await downloads.all()) await expect(link).toHaveAttribute("href", "https://play.google.com/store/apps/details?id=com.twoshocks.app");
-  await expect(page.locator('a[href*="apps.apple.com"], a[href*="testflight"], form')).toHaveCount(0);
+  await expect(page.locator('a[href*="testflight"], form')).toHaveCount(0);
   await expect(page.locator("#launch")).toContainText("An account and internet connection are required");
   await expect(page.getByRole("link", { name: /book a garage|find a garage/i })).toHaveCount(0);
   await page.getByRole("button", { name: "Can I book a garage through the app?" }).click();

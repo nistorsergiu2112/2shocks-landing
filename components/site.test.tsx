@@ -9,9 +9,9 @@ import { contact, features } from "@/data/site";
 afterEach(cleanup);
 
 describe("static site contracts", () => {
-  it("links directly to Google Play and keeps iOS unavailable", () => {
+  it("links directly to Google Play and the UK App Store", () => {
     render(<StoreBadges />);
-    expect(screen.getByLabelText("App Store — coming soon").closest("a")).toBeNull();
+    expect(screen.getByRole("link", { name: "Download on the App Store UK only" })).toHaveAttribute("href", "https://apps.apple.com/gb/app/2shocks-motorbike-maintenance/id6823775741");
     expect(screen.getByRole("link", { name: "Get it on Google Play" })).toHaveAttribute("href", "https://play.google.com/store/apps/details?id=com.twoshocks.app");
   });
 
@@ -21,7 +21,7 @@ describe("static site contracts", () => {
     expect(screen.getByRole("link", { name: "Website terms" })).toHaveAttribute("href", "/terms");
     expect(screen.getByRole("link", { name: "Website privacy" })).toHaveAttribute("href", "/privacy");
     expect(screen.getByRole("link", { name: "2Shocks on Instagram (opens in a new tab)" })).toHaveAttribute("href", "https://www.instagram.com/2shocksapp/");
-    expect(screen.getByRole("img", { name: "X — coming soon" }).closest("a, button")).toBeNull();
+    expect(screen.getByRole("img", { name: "X (unavailable)" }).closest("a, button")).toBeNull();
     expect(screen.getByRole("link", { name: "2Shocks on Facebook (opens in a new tab)" })).toHaveAttribute("href", "https://www.facebook.com/profile.php?id=61596372124536");
   });
 

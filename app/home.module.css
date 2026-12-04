@@ -229,7 +229,6 @@
 .hero h1 > span { color: var(--ink); }
 .hero .lede { max-width: 475px; margin: 28px 0 24px; font-size: 18px; }
 .heroActions { justify-content: flex-start; gap: 22px; }
-.heroActions :global(.google-play-badge) { padding-left: 0; }
 .heroNote { margin: 18px 0 0; align-items: flex-start; }
 .heroArtwork { position: relative; height: 760px; width: 100%; isolation: isolate; }
 .artworkPlate { position: absolute; z-index: -1; width: 1080px; height: 460px; left: -60px; top: 220px; border-radius: 48px; background: var(--plate); transform: rotate(-18deg); }
@@ -277,7 +276,6 @@
  .hero h1 span { display: block; }
  .hero .lede { font-size: 16px; margin-top: 22px; margin-bottom: 18px; }
  .heroActions { gap: 12px; }
- .heroActions :global(.google-play-badge) { padding: 10px; }
  .secondaryLink { font-size: 14px; }
  .heroNote { margin-top: 14px; }
  .heroArtwork {

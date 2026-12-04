@@ -14,6 +14,7 @@ export type ScreenshotAsset = {
 };
 
 export const googlePlayUrl = "https://play.google.com/store/apps/details?id=com.twoshocks.app";
+export const appStoreUrl = "https://apps.apple.com/gb/app/2shocks-motorbike-maintenance/id6823775741";
 
 export type ContactDetails = { email: string; socialLinks: [] };
 

@@ -4,7 +4,7 @@ import { guides } from "@/data/guides";
 import { siteUrl } from "@/data/site";
 import { pageMetadata } from "@/lib/seo";
 import { formatEditorialDate } from "@/data/editorial";
-import { GooglePlayBadge } from "@/components/StoreBadges";
+import { StoreBadges } from "@/components/StoreBadges";
 
 export const dynamicParams = false;
 export function generateStaticParams() { return guides.map(({ slug }) => ({ slug })); }
@@ -43,7 +43,7 @@ export default async function Guide({ params }: { params: Promise<{ slug: string
       {section.links?.map(link => <p key={link.href}><Link href={link.href}>{link.label} →</Link></p>)}
     </section>)}
       {guide.source && <section><h2>Official source</h2><p><a href={guide.source.url}>{guide.source.label}</a></p></section>}
-      <section className="guide-download"><h2>Your motorbike’s service book, on your phone.</h2><p>Start free with one active motorcycle. Keep your service history, available MOT records, mileage and maintenance plans together.</p><GooglePlayBadge location="guide" /><p>An account and internet connection are required. Coverage varies by motorcycle. iOS coming soon.</p></section>
+      <section className="guide-download"><h2>Your motorbike’s service book, on your phone.</h2><p>Start free with one active motorcycle. Keep your service history, available MOT records, mileage and maintenance plans together.</p><StoreBadges location="guide" /><p>An account and internet connection are required. Coverage varies by motorcycle.</p></section>
       <section><h2>Keep exploring</h2>{guides.filter(item => item.slug !== slug).map(item => <p key={item.slug}><Link href={`/guides/${item.slug}`}>{item.title} →</Link></p>)}<p><Link href="/">Explore the 2Shocks motorcycle app →</Link></p></section>
     </article>
   </main>;

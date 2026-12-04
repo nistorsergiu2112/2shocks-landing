@@ -1,9 +1,9 @@
 // Significant editorial revisions only; do not replace these dates on each build.
 export const editorialDates = {
-  home: "2026-10-26",
-  guideIndex: "2026-10-26",
-  policies: "2026-10-20",
-  websitePrivacy: "2026-10-26",
+  home: "2026-12-03",
+  guideIndex: "2026-12-03",
+  policies: "2026-12-03",
+  accountDeletion: "2026-10-20",
 } as const;
 
 export function formatEditorialDate(date: string) {

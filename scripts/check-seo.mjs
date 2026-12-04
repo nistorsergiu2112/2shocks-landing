@@ -5,6 +5,8 @@ import { JSDOM } from "jsdom";
 
 // Check the actual exported HTML: these signals must work without JavaScript.
 const origin = "https://www.2shocks.com";
+const playUrl = "https://play.google.com/store/apps/details?id=com.twoshocks.app";
+const appStoreUrl = "https://apps.apple.com/gb/app/2shocks-motorbike-maintenance/id6823775741";
 const sitemap = new JSDOM(await readFile("out/sitemap.xml", "utf8"), { contentType: "text/xml" });
 const urls = [...sitemap.window.document.querySelectorAll("loc")].map(node => node.textContent);
 assert.equal(urls.length, 11);
@@ -16,7 +18,9 @@ for (const url of urls) {
   assert.equal(new URL(url).origin, origin, `Wrong canonical host: ${url}`);
   const path = new URL(url).pathname;
   const file = path === "/" ? "out/index.html" : `out${path}.html`;
-  const doc = new JSDOM(await readFile(file, "utf8")).window.document;
+  const html = await readFile(file, "utf8");
+  assert.doesNotMatch(html, /coming\s+soon/i, `Stale launch copy: ${url}`);
+  const doc = new JSDOM(html).window.document;
   assert.equal(doc.querySelectorAll('link[rel="canonical"]').length, 1);
   assert.equal(doc.querySelector('link[rel="canonical"]').href, url);
   assert.equal(new URL(doc.querySelector('meta[property="og:url"]').content).href, url);
@@ -39,7 +43,23 @@ for (const url of urls) {
       assert.ok(table.querySelectorAll('th[scope="col"]').length >= 2);
     }
   }
-  for (const link of doc.querySelectorAll('a[href="https://play.google.com/store/apps/details?id=com.twoshocks.app"]')) assert.ok(link.dataset.storeLocation, `Unmeasured store link on ${url}`);
+  for (const link of doc.querySelectorAll(`a[href="${playUrl}"]`)) assert.ok(link.dataset.storeLocation, `Unmeasured store link on ${url}`);
+  const downloadLocations = ["footer"];
+  if (path === "/") downloadLocations.push("hero", "free-plan", "plus-plan", "closing");
+  if (path === "/guides") downloadLocations.push("guide-index");
+  if (path.startsWith("/guides/")) downloadLocations.push("guide");
+  if (path === "/support") downloadLocations.push("support");
+  for (const location of downloadLocations) {
+    const playLink = doc.querySelector(`a[href="${playUrl}"][data-store-location="${location}"]`);
+    assert.ok(playLink, `Missing Google Play badge at ${location} on ${url}`);
+    const appStoreLink = playLink.parentElement.querySelector(`a[href="${appStoreUrl}"]`);
+    assert.ok(appStoreLink?.textContent.includes("UK only"), `Missing UK App Store badge at ${location} on ${url}`);
+    assert.equal(appStoreLink.querySelector("img")?.alt, "Download on the App Store");
+  }
+  for (const location of ["header-desktop", "header-mobile"]) {
+    const playLink = doc.querySelector(`a[href="${playUrl}"][data-store-location="${location}"]`);
+    assert.ok(playLink?.parentElement.querySelector(`a[href="${appStoreUrl}"]`)?.textContent.includes("UK only"), `Missing store links at ${location} on ${url}`);
+  }
   for (const link of doc.querySelectorAll('a[href^="/"]')) {
     const destination = new URL(link.href, origin);
     const target = destination.pathname;
@@ -64,12 +84,10 @@ assert.ok(home.querySelector('a[href="/guides/motorcycle-service-history"]'));
 assert.ok(home.querySelector('a[href="/guides/motorcycle-service-plan"]'));
 assert.equal(home.title, "Motorbike Maintenance App UK & Service Log | 2Shocks");
 assert.ok(home.querySelector("main").textContent.includes("2Shocks is a motorbike maintenance app for UK riders."));
-const playUrl = "https://play.google.com/store/apps/details?id=com.twoshocks.app";
-assert.ok(home.querySelectorAll(`a[href="${playUrl}"]`).length >= 6);
-assert.equal(home.querySelectorAll('a[href*="apps.apple.com"], a[href*="testflight"], form').length, 0);
+assert.equal(home.querySelectorAll('a[href*="testflight"], form').length, 0);
 const app = graph.find(node => node["@type"] === "MobileApplication");
-assert.equal(app.downloadUrl, playUrl);
-assert.equal(app.operatingSystem, "Android");
+assert.deepEqual(app.downloadUrl, [playUrl, appStoreUrl]);
+assert.deepEqual(app.installUrl, [playUrl, appStoreUrl]);
+assert.equal(app.operatingSystem, "Android, iOS");
 assert.ok(!app.aggregateRating && !app.review);
-assert.ok(!/coming soon to iOS and Android|not yet available to download/i.test(home.body.textContent));
-console.log("PASS robots, structured data, social assets, internal links/anchors and Android release actions");
+console.log("PASS robots, structured data, social assets, internal links/anchors and Google Play and UK App Store links");

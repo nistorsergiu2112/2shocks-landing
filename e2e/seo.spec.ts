@@ -14,8 +14,8 @@ test("homepage explains the app, prioritises Free and exposes guides on mobile",
 test("all guides have accessible tables, matching editorial dates and direct downloads", async ({ page }) => {
   for (const slug of ["motorcycle-mot-history", "motorcycle-service-history", "motorcycle-service-plan"]) {
     await page.goto(`/guides/${slug}`);
-    await expect(page.locator(".guide-byline time")).toHaveAttribute("datetime", "2026-10-26");
-    await expect(page.locator(".guide-byline time")).toHaveText("26 October 2026");
+    await expect(page.locator(".guide-byline time")).toHaveAttribute("datetime", "2026-12-03");
+    await expect(page.locator(".guide-byline time")).toHaveText("3 December 2026");
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     for (const region of await page.locator(".guide-table-scroll").all()) {
       await expect(region).toHaveAttribute("tabindex", "0");
@@ -27,6 +27,7 @@ test("all guides have accessible tables, matching editorial dates and direct dow
       }
     }
     await expect(page.locator('main a[data-store-location="guide"]')).toHaveAttribute("href", "https://play.google.com/store/apps/details?id=com.twoshocks.app");
+    await expect(page.locator("main").getByRole("link", { name: "Download on the App Store UK only" })).toHaveAttribute("href", "https://apps.apple.com/gb/app/2shocks-motorbike-maintenance/id6823775741");
     const result = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
     expect(result.violations).toEqual([]);
   }
