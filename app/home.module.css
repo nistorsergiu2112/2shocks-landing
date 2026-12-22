@@ -162,6 +162,7 @@
 @media (min-width: 601px) and (max-width: 900px) { .steps { grid-template-columns: 1fr; } .steps article { display: grid; grid-template-columns: 240px 1fr; column-gap: 28px; } .stepVisual { grid-row: 1 / 4; margin-bottom: 0; } .steps p { max-width: none; } }
 @media (max-width: 600px) { .featureText > p:not(.kicker) { font-size: 17px; } .steps p { font-size: 16px; } .freePlan .price { margin-bottom: 0; } .planHeader { font-size: 11px; } .planOptions { gap: 18px; } }
 
+.marketAvailability { margin: 14px 0 0; font-size: 14px; font-weight: 600; color: #3f3f48; }
 .heroNote { display: flex; flex-direction: column; align-items: center; gap: 9px; margin-top: 24px; }
 .heroNote strong { font-size: 17px; font-weight: 650; color: var(--ink); padding: 5px 12px; background: #fff1bb; border-radius: 6px; }
 .heroNote > span { font-size: 13px; }

@@ -61,10 +61,10 @@ describe("Dutch /nl landing", () => {
     expect(screen.getAllByText(/WAM-verzekeringsstatus/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/importstatus/i).length).toBeGreaterThan(0);
 
-    const ukSwitch = screen.getAllByRole("link", { name: "UK" }).find(link => link.getAttribute("href") === "/");
+    const ukSwitch = screen.getAllByRole("link", { name: /UK/ }).find(link => link.getAttribute("href") === "/");
     expect(ukSwitch).toHaveAttribute("href", "/");
     expect(ukSwitch).toHaveAttribute("hrefLang", "en-GB");
-    expect(screen.getAllByRole("link", { name: "NL" }).some(link => link.getAttribute("aria-current") === "page")).toBe(true);
+    expect(screen.getAllByRole("link", { name: /NL/ }).some(link => link.getAttribute("aria-current") === "page")).toBe(true);
   });
 
   it("keeps RDW, DVSA and MOT out of /nl copy, metadata and structured data", () => {
@@ -100,10 +100,10 @@ describe("UK landing market switcher", () => {
     expect(screen.getByText("2Shocks is a motorbike maintenance app for UK riders.", { exact: false })).toBeInTheDocument();
     expect(screen.getByText("AB12 XYZ")).toBeInTheDocument();
 
-    const nlSwitch = screen.getAllByRole("link", { name: "NL" }).find(link => link.getAttribute("href") === "/nl");
+    const nlSwitch = screen.getAllByRole("link", { name: /NL/ }).find(link => link.getAttribute("href") === "/nl");
     expect(nlSwitch).toHaveAttribute("href", "/nl");
     expect(nlSwitch).toHaveAttribute("hrefLang", "nl-NL");
-    expect(screen.getAllByRole("link", { name: "UK" }).some(link => link.getAttribute("aria-current") === "page")).toBe(true);
+    expect(screen.getAllByRole("link", { name: /UK/ }).some(link => link.getAttribute("aria-current") === "page")).toBe(true);
     expect(screen.getAllByRole("group", { name: "Market" }).length).toBeGreaterThan(0);
   });
 });

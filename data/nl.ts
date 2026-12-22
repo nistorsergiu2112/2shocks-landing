@@ -5,7 +5,7 @@ export const nlPlate = "18-MX-RB";
 export const nlLanding = {
   launchPrimary: "Android en iPhone",
   launchSecondary: "Voor Nederlandse motorrijders",
-  lede: "Vul je Nederlandse kenteken in, bijvoorbeeld 18\u2011MX\u2011RB. 2Shocks zoekt je motor op en toont exact passende onderdelen — olie, filters, remblokken, kettingsets en banden — plus een digitaal onderhoudsboekje. Daarmee bouw je een controleerbare onderhoudshistorie op, handig bij verkoop via Marktplaats of Motoroccasion.",
+  lede: "Vul je kenteken in, bijvoorbeeld 18-MX-RB. In twee tikken zie je exact passende onderdelen: olie, filters, remblokken, kettingsets en banden. Het digitale onderhoudsboekje bewijst de historie van je motor bij verkoop via Marktplaats of Motoroccasion.",
   explore: "Bekijk de app",
   freeNote: "Gratis voor één actieve motor",
   comparePlans: "Vergelijk Free & Plus",
@@ -119,7 +119,7 @@ export const nlLanding = {
   plusPlanTitle: "Al je motors. Bij elkaar.",
   plusPlanPriceSuffix: "/ maand",
   plusPlanItems: ["Alle Free-functies", "Tot 20 actieve motors", "Eigen herinneringen", "Een advertentievrije ervaring"],
-  plusPlanNote: "£3.99/maand is de Britse referentieprijs. De store toont de geldende prijs en verlengingsvoorwaarden voordat je abonneert.",
+  plusPlanNote: "De store toont de geldende prijs in euro en de verlengingsvoorwaarden voordat je abonneert.",
   subscriptionLink: "Lees de abonnementsinformatie",
   faqKicker: "Voordat je begint",
   faqTitle: "Een paar nuttige",

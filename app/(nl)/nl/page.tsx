@@ -6,7 +6,7 @@ import { BackToTop } from "@/components/BackToTop";
 import { BoltMark } from "@/components/Brand";
 import { PhoneShowcase } from "@/components/PhoneShowcase";
 import { StoreBadges } from "@/components/StoreBadges";
-import { contact, riderPlans } from "@/data/site";
+import { contact } from "@/data/site";
 import { nlFeatures, nlHeroPhones, nlLanding, nlPlate } from "@/data/nl";
 import s from "../../home.module.css";
 
@@ -28,6 +28,7 @@ export default function DutchHome() {
       <h1>Het onderhoudsboekje <br />van je motor, <br /><span>op je telefoon.</span></h1>
       <p className={s.lede}>{nlLanding.lede}</p>
       <div className={s.heroActions}><StoreBadges location="hero" locale="nl" /><a className={s.secondaryLink} href="#features">{nlLanding.explore} <span aria-hidden="true">↓</span></a></div>
+      <p className={s.marketAvailability}>Nu in 🇳🇱 Nederland & 🇬🇧 VK</p>
       <p className={s.heroNote}><strong>{nlLanding.freeNote}</strong><span><a href="#plans">{nlLanding.comparePlans}</a></span></p>
       </div>
       <HeroScreens phones={nlHeroPhones} locale="nl" />
@@ -108,8 +109,8 @@ export default function DutchHome() {
       <h2>{nlLanding.plansTitle}<br /><span>{nlLanding.plansTitleMuted}</span></h2>
       <p className={s.description}>{nlLanding.plansDescription} <Link href="/app-privacy">{nlLanding.privacyLink}</Link></p>
       <div className={s.planOptions}>
-        <article className={s.freePlan}><p className={s.kicker}>{nlLanding.freePlanKicker}</p><h3>{nlLanding.freePlanTitle}</h3><p className={s.price}>£0 <span>{nlLanding.freePlanPriceSuffix}</span></p><ul className={s.mobilePlanBenefits}>{nlLanding.freePlanMobile.map(item => <li key={item}>{item}</li>)}</ul><ul className={s.desktopDetail}>{nlLanding.freePlanDesktop.map(item => <li key={item}>{item}</li>)}</ul><StoreBadges location="free-plan" locale="nl" /></article>
-        <article className={s.plusPlan}><p className={s.kicker}>{nlLanding.plusPlanKicker}</p><h3>{nlLanding.plusPlanTitle}</h3><p className={s.price}>£{riderPlans.plusMonthlyGbp.toFixed(2)} <span>{nlLanding.plusPlanPriceSuffix}</span></p><ul>{nlLanding.plusPlanItems.map(item => <li key={item}>{item}</li>)}</ul><StoreBadges location="plus-plan" locale="nl" /><p className={s.planNote}>{nlLanding.plusPlanNote} <Link href="/app-terms#subscriptions">{nlLanding.subscriptionLink}</Link>.</p></article>
+        <article className={s.freePlan}><p className={s.kicker}>{nlLanding.freePlanKicker}</p><h3>{nlLanding.freePlanTitle}</h3><p className={s.price}>€0 <span>{nlLanding.freePlanPriceSuffix}</span></p><ul className={s.mobilePlanBenefits}>{nlLanding.freePlanMobile.map(item => <li key={item}>{item}</li>)}</ul><ul className={s.desktopDetail}>{nlLanding.freePlanDesktop.map(item => <li key={item}>{item}</li>)}</ul><StoreBadges location="free-plan" locale="nl" /></article>
+        <article className={s.plusPlan}><p className={s.kicker}>{nlLanding.plusPlanKicker}</p><h3>{nlLanding.plusPlanTitle}</h3><p className={s.price}>€ <span>{nlLanding.plusPlanPriceSuffix}</span></p><ul>{nlLanding.plusPlanItems.map(item => <li key={item}>{item}</li>)}</ul><StoreBadges location="plus-plan" locale="nl" /><p className={s.planNote}>{nlLanding.plusPlanNote} <Link href="/app-terms#subscriptions">{nlLanding.subscriptionLink}</Link>.</p></article>
       </div>
     </section>
 

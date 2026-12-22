@@ -32,10 +32,11 @@ export default function Home() {
     <section className={s.hero}>
       <div className={s.heroInner}>
       <div className={s.heroCopy}>
-      <p className={s.launch}><strong><i aria-hidden="true" />Android and iPhone</strong><span>Built for UK riders</span></p>
+      <p className={s.launch}><strong><i aria-hidden="true" />Android and iPhone</strong><span>Built for UK motorbike riders</span></p>
       <h1>Your motorbike’s <br />service book, <br /><span>on your phone.</span></h1>
       <p className={s.lede}>2Shocks is a motorbike maintenance app for UK riders. Keep your motorcycle’s service history, available MOT records, mileage and maintenance plans together. Start free with one active motorcycle.</p>
       <div className={s.heroActions}><StoreBadges location="hero" /><a className={s.secondaryLink} href="#features">Explore the app <span aria-hidden="true">↓</span></a></div>
+      <p className={s.marketAvailability}>Live in 🇬🇧 UK & 🇳🇱 Netherlands</p>
       <p className={s.heroNote}><strong>Free for one active motorcycle</strong><span><a href="#plans">Compare Free & Plus</a></span></p>
       </div>
       <HeroScreens />

@@ -86,6 +86,9 @@ for (const url of urls) {
     assert.doesNotMatch(copy, /\bRDW\b/i, "RDW must not appear on /nl");
     assert.doesNotMatch(copy, /\bDVSA\b/i, "DVSA must not appear on /nl");
     assert.doesNotMatch(copy, /\bMOT\b/, "MOT must not appear on /nl");
+    assert.doesNotMatch(copy, /—/, "Em dashes must not appear on /nl");
+    assert.ok(doc.querySelector(".market-pill"), "Missing market pill on /nl");
+    assert.ok(doc.querySelector("main").textContent.includes("Nu in 🇳🇱 Nederland & 🇬🇧 VK"));
     assert.ok(doc.querySelector("main").textContent.includes("18-MX-RB"));
     assert.ok(doc.querySelector("main").textContent.includes("kenteken"));
   }
@@ -113,6 +116,9 @@ assert.ok(home.querySelector('a[href="/guides/motorcycle-service-history"]'));
 assert.ok(home.querySelector('a[href="/guides/motorcycle-service-plan"]'));
 assert.equal(home.title, "Motorbike Maintenance App UK & Service Log | 2Shocks");
 assert.ok(home.querySelector("main").textContent.includes("2Shocks is a motorbike maintenance app for UK riders."));
+assert.ok(home.querySelector("main").textContent.includes("Built for UK motorbike riders"));
+assert.ok(home.querySelector("main").textContent.includes("Live in 🇬🇧 UK & 🇳🇱 Netherlands"));
+assert.ok(home.querySelector(".market-pill"));
 assert.equal(home.querySelectorAll('a[href*="testflight"], form').length, 0);
 const app = graph.find(node => node["@type"] === "MobileApplication");
 assert.deepEqual(app.downloadUrl, [playUrl, appStoreUrl]);

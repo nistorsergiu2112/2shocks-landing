@@ -2,8 +2,8 @@
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { Analytics, type BeforeSendEvent } from "@vercel/analytics/next";
-import { track } from "@vercel/analytics";
-import { googlePlayUrl, siteUrl } from "@/data/site";
+import { appStoreUrl, googlePlayUrl, siteUrl } from "@/data/site";
+import { currentMarket, trackMarketEvent } from "@/lib/analytics";
 import { storeLocations } from "@/data/store-locations";
 
 const preferenceKey = "2shocks:website-statistics-disabled";
@@ -58,17 +58,20 @@ export function WebsiteAnalytics() {
       if (statisticsDisabled() || (event.type === "click" ? event.button !== 0 : event.button !== 1)) return;
       const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>("a[data-store-location]") : null;
       const location = link?.dataset.storeLocation;
-      if (!link || link.href !== googlePlayUrl || !location || !allowedStoreLocations.has(location)) return;
+      if (!link || !location || !allowedStoreLocations.has(location)) return;
+      const play = link.href === googlePlayUrl;
+      const appStore = link.href === appStoreUrl;
+      if (!play && !appStore) return;
       // Use the page's fixed canonical path, never the visitor's URL or referrer.
       const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
       if (!canonical) return;
       const url = new URL(canonical.href);
       if (url.origin !== siteUrl) return;
-      try {
-        track("google_play_click", { page: url.pathname, location });
-      } catch {
-        // Download links must still work if analytics is blocked or unavailable.
-      }
+      trackMarketEvent(play ? "google_play_click" : "app_store_click", {
+        page: url.pathname,
+        location,
+        market: currentMarket(url.pathname),
+      });
     }
     document.addEventListener("click", onStoreClick);
     document.addEventListener("auxclick", onStoreClick);

@@ -6,6 +6,7 @@ import "../globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { SkipLink } from "@/components/SkipLink";
+import { LanguageBanner } from "@/components/LanguageBanner";
 import { siteUrl } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -25,6 +26,7 @@ export default function DutchRootLayout({ children }: Readonly<{ children: React
     <html lang="nl">
       <body>
         <SkipLink />
+        <LanguageBanner />
         <Header />
         {children}
         <Footer />

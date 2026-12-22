@@ -66,8 +66,8 @@ test("store clicks report only page and location and still navigate directly", a
   }
   await expect.poll(() => events.length).toBe(2);
   expect(events).toEqual([
-    { name: "google_play_click", data: { page: "/", location: "hero" } },
-    { name: "google_play_click", data: { page: "/guides/motorcycle-service-plan", location: "guide" } },
+    { name: "google_play_click", data: { page: "/", location: "hero", market: "uk" } },
+    { name: "google_play_click", data: { page: "/guides/motorcycle-service-plan", location: "guide", market: "uk" } },
   ]);
   await page.goto("/privacy");
   await page.getByRole("button", { name: "Turn off website statistics", exact: true }).click();
