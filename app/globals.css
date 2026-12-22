@@ -36,6 +36,15 @@ img, svg { display: block; max-width: 100%; }
 .bolt-mark svg { width: 100%; height: 100%; color: inherit; }
 .site-header .bolt-mark { color: var(--ink); }
 .desktop-nav { display: flex; align-items: center; gap: clamp(18px, 2.5vw, 36px); font-size: 15px; font-weight: 600; }
+.market-switch { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 650; letter-spacing: .04em; color: #8a8a93; }
+.market-switch a { color: #606069; }
+.market-switch a[aria-current="page"] { color: var(--ink); }
+.market-switch-compact { padding: 8px 10px 4px; color: #9a9aa3; }
+.market-switch-compact a { color: #d5d5dc; }
+.market-switch-compact a[aria-current="page"] { color: #fff; }
+.site-footer .market-switch { margin: 18px 0 4px; }
+.site-footer .market-switch a { color: #b6b6be; }
+.site-footer .market-switch a[aria-current="page"] { color: #fff; }
 .desktop-nav > a:not(.nav-contact) { color: #606069; transition: color .2s ease; }
 .desktop-nav > a:hover { color: var(--ink); }
 .nav-contact { padding: 10px 17px; border: 1px solid #d7d7dd; border-radius: 10px; }

@@ -1,6 +1,7 @@
 // Significant editorial revisions only; do not replace these dates on each build.
 export const editorialDates = {
   home: "2026-12-03",
+  nlHome: "2026-12-22",
   guideIndex: "2026-12-03",
   policies: "2026-12-03",
   accountDeletion: "2026-10-20",

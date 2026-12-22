@@ -26,6 +26,9 @@
 .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 35px; margin-top: 48px; }
 .stepVisual { height: 176px; display: flex; align-items: center; justify-content: center; background: #f7f7f8; border-radius: 16px; margin-bottom: 26px; padding: 18px; }
 .plate { font-family: var(--display); background: var(--plate); border: 2px solid var(--ink); border-radius: 7px; padding: 5px 19px; font-size: 30px; font-weight: 750; letter-spacing: .03em; box-shadow: 0 5px 0 #e5e5e9; }
+.nlPlate { display: inline-flex; align-items: stretch; overflow: hidden; font-family: var(--display); background: #f7d117; border: 2px solid var(--ink); border-radius: 7px; font-size: 28px; font-weight: 750; letter-spacing: .04em; box-shadow: 0 5px 0 #e5e5e9; }
+.nlPlateStrip { display: grid; place-items: end center; min-width: 28px; padding: 14px 5px 6px; background: #003399; color: #fff; font-size: 11px; font-weight: 700; letter-spacing: .08em; }
+.nlPlateValue { display: grid; place-items: center; padding: 6px 16px; }
 .identity { display: grid; gap: 6px; text-align: left; }
 .identity small { font-size: 12px; font-weight: 600; letter-spacing: .01em; color: #575760; }
 .identity strong { font: 650 21px var(--display); letter-spacing: -.035em; }

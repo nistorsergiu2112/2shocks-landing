@@ -8,9 +8,9 @@ import { BoltMark } from "@/components/Brand";
 import { PhoneShowcase } from "@/components/PhoneShowcase";
 import { StoreBadges } from "@/components/StoreBadges";
 import { contact, riderPlans } from "@/data/site";
-import s from "./home.module.css";
+import s from "../home.module.css";
 
-export const metadata = pageMetadata("Motorbike Maintenance App UK & Service Log | 2Shocks", "Keep service history, available MOT records, mileage and plans in one motorbike maintenance app for UK riders. Start free on Android or iPhone (UK only).", "/", true);
+export const metadata = pageMetadata("Motorbike Maintenance App UK & Service Log | 2Shocks", "Keep service history, available MOT records, mileage and plans in one motorbike maintenance app for UK riders. Start free on Android or iPhone (UK only).", "/", true, "en_GB");
 
 const questions = [
   ["Is 2Shocks free?", "Yes. Start free with one active motorcycle, service history, available MOT records, mileage, service plans, garage sheets and automatic bike alerts. Remove your active bike and add another without upgrading. Plus adds up to 20 active motorcycles, custom reminders and an ad-free experience."],

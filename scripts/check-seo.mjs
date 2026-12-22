@@ -9,10 +9,19 @@ const playUrl = "https://play.google.com/store/apps/details?id=com.twoshocks.app
 const appStoreUrl = "https://apps.apple.com/gb/app/2shocks-motorbike-maintenance/id6823775741";
 const sitemap = new JSDOM(await readFile("out/sitemap.xml", "utf8"), { contentType: "text/xml" });
 const urls = [...sitemap.window.document.querySelectorAll("loc")].map(node => node.textContent);
-assert.equal(urls.length, 11);
+assert.equal(urls.length, 12);
 assert.equal(new Set(urls).size, urls.length, "Duplicate sitemap URLs");
-const exportedPages = (await readdir("out", { recursive: true })).filter(path => path.endsWith(".html") && !["404.html", "404/index.html", "_not-found.html"].includes(path));
+const exportedPages = (await readdir("out", { recursive: true })).filter(path => path.endsWith(".html") && !["404.html", "404/index.html", "_not-found.html", "nl/index.html"].includes(path));
 assert.deepEqual(new Set(urls.map(url => new URL(url).pathname)), new Set(exportedPages.map(path => path === "index.html" ? "/" : `/${path.slice(0, -5)}`)), "Exported routes and sitemap must agree");
+
+function landingAlternates(doc) {
+  const links = [...doc.querySelectorAll('link[rel="alternate"][hreflang]')];
+  return Object.fromEntries(links.map(link => [link.getAttribute("hreflang"), link.href]));
+}
+
+function visibleCopy(doc) {
+  return [doc.title, doc.querySelector('meta[name="description"]')?.content, doc.body?.textContent, ...[...doc.querySelectorAll("[alt]")].map(node => node.getAttribute("alt")), ...[...doc.querySelectorAll('script[type="application/ld+json"]')].map(node => node.textContent)].join("\n");
+}
 const titles = new Set();
 for (const url of urls) {
   assert.equal(new URL(url).origin, origin, `Wrong canonical host: ${url}`);
@@ -45,20 +54,40 @@ for (const url of urls) {
   }
   for (const link of doc.querySelectorAll(`a[href="${playUrl}"]`)) assert.ok(link.dataset.storeLocation, `Unmeasured store link on ${url}`);
   const downloadLocations = ["footer"];
-  if (path === "/") downloadLocations.push("hero", "free-plan", "plus-plan", "closing");
+  if (path === "/" || path === "/nl") downloadLocations.push("hero", "free-plan", "plus-plan", "closing");
   if (path === "/guides") downloadLocations.push("guide-index");
   if (path.startsWith("/guides/")) downloadLocations.push("guide");
   if (path === "/support") downloadLocations.push("support");
+  const storeOnly = path === "/nl" ? "Alleen VK" : "UK only";
+  const headerStoreOnly = path === "/nl" ? "alleen VK" : "UK only";
   for (const location of downloadLocations) {
     const playLink = doc.querySelector(`a[href="${playUrl}"][data-store-location="${location}"]`);
     assert.ok(playLink, `Missing Google Play badge at ${location} on ${url}`);
     const appStoreLink = playLink.parentElement.querySelector(`a[href="${appStoreUrl}"]`);
-    assert.ok(appStoreLink?.textContent.includes("UK only"), `Missing UK App Store badge at ${location} on ${url}`);
+    assert.ok(appStoreLink?.textContent.includes(storeOnly), `Missing UK App Store badge at ${location} on ${url}`);
     assert.equal(appStoreLink.querySelector("img")?.alt, "Download on the App Store");
   }
   for (const location of ["header-desktop", "header-mobile"]) {
     const playLink = doc.querySelector(`a[href="${playUrl}"][data-store-location="${location}"]`);
-    assert.ok(playLink?.parentElement.querySelector(`a[href="${appStoreUrl}"]`)?.textContent.includes("UK only"), `Missing store links at ${location} on ${url}`);
+    assert.ok(playLink?.parentElement.querySelector(`a[href="${appStoreUrl}"]`)?.textContent.includes(headerStoreOnly), `Missing store links at ${location} on ${url}`);
+  }
+  if (path === "/" || path === "/nl") {
+    const languages = landingAlternates(doc);
+    assert.equal(languages["en-GB"], `${origin}/`);
+    assert.equal(languages["nl-NL"], `${origin}/nl`);
+    assert.equal(languages["x-default"], `${origin}/`);
+    assert.ok(doc.querySelector('a[href="/"][hreflang="en-GB"]'), `Missing UK market switch on ${url}`);
+    assert.ok(doc.querySelector('a[href="/nl"][hreflang="nl-NL"]'), `Missing NL market switch on ${url}`);
+  }
+  if (path === "/nl") {
+    assert.equal(doc.documentElement.lang, "nl", "Missing Dutch html lang on /nl");
+    assert.equal(doc.querySelector('meta[property="og:locale"]')?.content, "nl_NL");
+    const copy = visibleCopy(doc);
+    assert.doesNotMatch(copy, /\bRDW\b/i, "RDW must not appear on /nl");
+    assert.doesNotMatch(copy, /\bDVSA\b/i, "DVSA must not appear on /nl");
+    assert.doesNotMatch(copy, /\bMOT\b/, "MOT must not appear on /nl");
+    assert.ok(doc.querySelector("main").textContent.includes("18-MX-RB"));
+    assert.ok(doc.querySelector("main").textContent.includes("kenteken"));
   }
   for (const link of doc.querySelectorAll('a[href^="/"]')) {
     const destination = new URL(link.href, origin);
@@ -90,4 +119,9 @@ assert.deepEqual(app.downloadUrl, [playUrl, appStoreUrl]);
 assert.deepEqual(app.installUrl, [playUrl, appStoreUrl]);
 assert.equal(app.operatingSystem, "Android, iOS");
 assert.ok(!app.aggregateRating && !app.review);
+const nlHome = new JSDOM(await readFile("out/nl.html", "utf8")).window.document;
+const nlGraph = JSON.parse(nlHome.querySelector('script[type="application/ld+json"]').textContent)["@graph"];
+assert.ok(nlGraph.some(node => node.inLanguage === "nl-NL"));
+assert.equal(nlHome.title, "Onderhoudsboekje, kenteken en passende onderdelen | 2Shocks");
+assert.ok(nlHome.querySelector("main").textContent.includes("digitaal onderhoudsboekje") || nlHome.querySelector("main").textContent.includes("onderhoudsboekje"));
 console.log("PASS robots, structured data, social assets, internal links/anchors and Google Play and UK App Store links");
