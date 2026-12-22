@@ -6,7 +6,7 @@ import { JSDOM } from "jsdom";
 // Check the actual exported HTML: these signals must work without JavaScript.
 const origin = "https://www.2shocks.com";
 const playUrl = "https://play.google.com/store/apps/details?id=com.twoshocks.app";
-const appStoreUrl = "https://apps.apple.com/gb/app/2shocks-motorbike-maintenance/id6823775741";
+const appStoreUrl = "https://apps.apple.com/app/2shocks-motorbike-maintenance/id6823775741";
 const sitemap = new JSDOM(await readFile("out/sitemap.xml", "utf8"), { contentType: "text/xml" });
 const urls = [...sitemap.window.document.querySelectorAll("loc")].map(node => node.textContent);
 assert.equal(urls.length, 12);
@@ -58,19 +58,22 @@ for (const url of urls) {
   if (path === "/guides") downloadLocations.push("guide-index");
   if (path.startsWith("/guides/")) downloadLocations.push("guide");
   if (path === "/support") downloadLocations.push("support");
-  const storeOnly = path === "/nl" ? "Alleen VK" : "UK only";
-  const headerStoreOnly = path === "/nl" ? "alleen VK" : "UK only";
   for (const location of downloadLocations) {
     const playLink = doc.querySelector(`a[href="${playUrl}"][data-store-location="${location}"]`);
     assert.ok(playLink, `Missing Google Play badge at ${location} on ${url}`);
     const appStoreLink = playLink.parentElement.querySelector(`a[href="${appStoreUrl}"]`);
-    assert.ok(appStoreLink?.textContent.includes(storeOnly), `Missing UK App Store badge at ${location} on ${url}`);
+    assert.ok(appStoreLink, `Missing App Store badge at ${location} on ${url}`);
     assert.equal(appStoreLink.querySelector("img")?.alt, "Download on the App Store");
+    assert.doesNotMatch(appStoreLink.textContent, /UK only|Alleen VK|alleen VK/i, `Stale App Store availability label at ${location} on ${url}`);
   }
   for (const location of ["header-desktop", "header-mobile"]) {
     const playLink = doc.querySelector(`a[href="${playUrl}"][data-store-location="${location}"]`);
-    assert.ok(playLink?.parentElement.querySelector(`a[href="${appStoreUrl}"]`)?.textContent.includes(headerStoreOnly), `Missing store links at ${location} on ${url}`);
+    const appStoreLink = playLink?.parentElement.querySelector(`a[href="${appStoreUrl}"]`);
+    assert.ok(appStoreLink, `Missing store links at ${location} on ${url}`);
+    assert.doesNotMatch(appStoreLink.textContent, /UK only|Alleen VK|alleen VK/i, `Stale App Store header label at ${location} on ${url}`);
   }
+  assert.doesNotMatch(html, /apps\.apple\.com\/gb\//, `Storefront-specific App Store URL on ${url}`);
+  assert.doesNotMatch(visibleCopy(doc), /\bRDW\b/i, `RDW must not appear on ${url}`);
   if (path === "/" || path === "/nl") {
     const languages = landingAlternates(doc);
     assert.equal(languages["en-GB"], `${origin}/`);
@@ -130,4 +133,4 @@ const nlGraph = JSON.parse(nlHome.querySelector('script[type="application/ld+jso
 assert.ok(nlGraph.some(node => node.inLanguage === "nl-NL"));
 assert.equal(nlHome.title, "Onderhoudsboekje, kenteken en passende onderdelen | 2Shocks");
 assert.ok(nlHome.querySelector("main").textContent.includes("digitaal onderhoudsboekje") || nlHome.querySelector("main").textContent.includes("onderhoudsboekje"));
-console.log("PASS robots, structured data, social assets, internal links/anchors and Google Play and UK App Store links");
+console.log("PASS robots, structured data, social assets, internal links/anchors and Google Play and App Store links");

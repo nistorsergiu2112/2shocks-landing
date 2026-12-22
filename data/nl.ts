@@ -119,7 +119,7 @@ export const nlLanding = {
   plusPlanTitle: "Al je motors. Bij elkaar.",
   plusPlanPriceSuffix: "/ maand",
   plusPlanItems: ["Alle Free-functies", "Tot 20 actieve motors", "Eigen herinneringen", "Een advertentievrije ervaring"],
-  plusPlanNote: "De store toont de geldende prijs in euro en de verlengingsvoorwaarden voordat je abonneert.",
+  plusPlanNote: "€4,79 per maand is de Nederlandse referentieprijs. De store toont de geldende prijs in euro en de verlengingsvoorwaarden voordat je abonneert.",
   subscriptionLink: "Lees de abonnementsinformatie",
   faqKicker: "Voordat je begint",
   faqTitle: "Een paar nuttige",
@@ -128,7 +128,8 @@ export const nlLanding = {
   questions: [
     ["Is 2Shocks gratis?", "Ja. Start gratis met één actieve motor, onderhoudshistorie, officiële Nederlandse voertuigdata, kilometers, onderhoudsplannen, garageformulieren en automatische motormeldingen. Verwijder je actieve motor en voeg een andere toe zonder te upgraden. Plus geeft tot 20 actieve motors, eigen herinneringen en een advertentievrije ervaring."],
     ["Heb ik een account nodig?", "Ja. Een account en internetverbinding zijn verplicht. Free bewaart één actieve motor tegelijk. Je kunt die verwijderen en een ander kenteken opslaan zonder te upgraden. Het omvat kentekenlookup, motorgegevens, voertuigrecord, onderdelenmatching, onderhoudsplannen, onderhoudshistorie, garageformulieren, automatische meldingen en het klaarzetten van een e-mailaanvraag. Plus geeft tot 20 actieve motors, eigen herinneringen en een advertentievrije ervaring."],
-    ["Waar kan ik de app downloaden?", "Android is openbaar beschikbaar op Google Play. De iPhone-app is openbaar beschikbaar in de App Store, alleen in het Verenigd Koninkrijk. De lookup is bedoeld voor Nederlandse kentekens; dekking verschilt per motor."],
+    ["Waar kan ik de app downloaden?", "Android is openbaar beschikbaar op Google Play. De iPhone-app is openbaar beschikbaar in de App Store. 2Shocks is beschikbaar op iOS en Android in Nederland en het Verenigd Koninkrijk. De lookup is bedoeld voor Nederlandse kentekens; dekking verschilt per motor."],
+    ["In welke taal is de app?", "De app-interface is momenteel in het Engels. Nederlandse kentekens, kilometers, euro-prijzen en officiële Nederlandse voertuigdata worden wel ondersteund."],
     ["Voor wie is 2Shocks?", "Voor Nederlandse motoreigenaren die hun motor willen bijhouden en onderhoud willen voorbereiden. Of je nu net een occasion hebt gekocht via Marktplaats of Motoroccasion, of je motor al jaren hebt: begin met het kenteken en bevestig de gegevens die we vinden. Dekking en beschikbare informatie verschillen per motor."],
     ["Toont de app advertenties?", "Advertenties staan aan in de huidige productieconfiguratie, afhankelijk van geschiktheid en beschikbaarheid van de aanbieder. In aanmerking komende volwassen Free-rijders kunnen Google AdMob-banners zien op Home, Garage, Onderdelen en Service. Plus, rijders onder de 18 en rijders met onbekende leeftijd krijgen geen advertenties. Toestemming weigeren houdt de app beschikbaar, maar kan nog beperkte advertenties toestaan via Google UMP-privacysignalen. Advertentiekeuzes en aparte optionele meetinstellingen staan onder Profiel → Privacy."],
     ["Wat is een digitaal onderhoudsboekje?", "Je motordossier in 2Shocks: de identiteit, officiële Nederlandse voertuigdata, het onderhoud dat je vastlegt en je bewaarde plannen. Officiële records en informatie die je zelf toevoegt, blijven apart gelabeld. Het is geen eigendomsbewijs en geen onafhankelijk geverifieerde volledige onderhoudshistorie, wel een controleerbaar overzicht dat helpt bij verkoop."],
@@ -143,7 +144,7 @@ export const nlLanding = {
   closingTitleMuted: "Een frisse start.",
   closingBody: "Begin vandaag het onderhoudsboekje van je motor.",
   closingBodyMuted: "Gemaakt voor Nederlandse kentekens, exact passende onderdelen en een controleerbare onderhoudshistorie.",
-  launchHelp: "Een account en internetverbinding zijn verplicht. Dekking verschilt per motor.",
+  launchHelp: "Een account en internetverbinding zijn verplicht. Dekking verschilt per motor. De app-interface is momenteel in het Engels.",
   launchFallback: "Of mail",
   privacyPolicy: "Privacybeleid",
 } as const;

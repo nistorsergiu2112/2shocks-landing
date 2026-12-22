@@ -65,6 +65,8 @@ describe("Dutch /nl landing", () => {
     expect(ukSwitch).toHaveAttribute("href", "/");
     expect(ukSwitch).toHaveAttribute("hrefLang", "en-GB");
     expect(screen.getAllByRole("link", { name: /NL/ }).some(link => link.getAttribute("aria-current") === "page")).toBe(true);
+    expect(document.body.textContent).toMatch(/app-interface is momenteel in het Engels/i);
+    expect(screen.queryByText(/Alleen VK|alleen VK|UK only/i)).not.toBeInTheDocument();
   });
 
   it("keeps RDW, DVSA and MOT out of /nl copy, metadata and structured data", () => {

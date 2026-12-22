@@ -123,6 +123,7 @@ describe("hero availability and copy guardrails", () => {
     navigation.pathname = "/nl";
     render(<NlHome />);
     expect(screen.getByText(/€0/)).toBeInTheDocument();
+    expect(screen.getByText(/€4\.79/)).toBeInTheDocument();
     expect(screen.queryByText(/£3\.99/)).not.toBeInTheDocument();
   });
 });
@@ -146,6 +147,7 @@ describe("market analytics", () => {
 
   it("marks App Store badges for measurement", () => {
     render(<StoreBadges location="hero" />);
-    expect(screen.getByRole("link", { name: "Download on the App Store UK only" })).toHaveAttribute("data-store-location", "hero");
+    expect(screen.getByRole("link", { name: "Download on the App Store" })).toHaveAttribute("data-store-location", "hero");
+    expect(screen.getByRole("link", { name: "Download on the App Store" })).toHaveAttribute("href", "https://apps.apple.com/app/2shocks-motorbike-maintenance/id6823775741");
   });
 });
