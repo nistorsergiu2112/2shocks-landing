@@ -123,7 +123,8 @@ describe("hero availability and copy guardrails", () => {
     navigation.pathname = "/nl";
     render(<NlHome />);
     expect(screen.getByText(/€0/)).toBeInTheDocument();
-    expect(screen.getByText(/€4\.79/)).toBeInTheDocument();
+    expect(screen.getAllByText(/€4,79/).length).toBeGreaterThan(0);
+    expect(screen.queryByText(/€4\.79/)).not.toBeInTheDocument();
     expect(screen.queryByText(/£3\.99/)).not.toBeInTheDocument();
   });
 });

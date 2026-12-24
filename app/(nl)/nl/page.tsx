@@ -110,7 +110,7 @@ export default function DutchHome() {
       <p className={s.description}>{nlLanding.plansDescription} <Link href="/app-privacy">{nlLanding.privacyLink}</Link></p>
       <div className={s.planOptions}>
         <article className={s.freePlan}><p className={s.kicker}>{nlLanding.freePlanKicker}</p><h3>{nlLanding.freePlanTitle}</h3><p className={s.price}>€0 <span>{nlLanding.freePlanPriceSuffix}</span></p><ul className={s.mobilePlanBenefits}>{nlLanding.freePlanMobile.map(item => <li key={item}>{item}</li>)}</ul><ul className={s.desktopDetail}>{nlLanding.freePlanDesktop.map(item => <li key={item}>{item}</li>)}</ul><StoreBadges location="free-plan" locale="nl" /></article>
-        <article className={s.plusPlan}><p className={s.kicker}>{nlLanding.plusPlanKicker}</p><h3>{nlLanding.plusPlanTitle}</h3><p className={s.price}>€{riderPlans.plusMonthlyEur.toFixed(2)} <span>{nlLanding.plusPlanPriceSuffix}</span></p><ul>{nlLanding.plusPlanItems.map(item => <li key={item}>{item}</li>)}</ul><StoreBadges location="plus-plan" locale="nl" /><p className={s.planNote}>{nlLanding.plusPlanNote} <Link href="/app-terms#subscriptions">{nlLanding.subscriptionLink}</Link>.</p></article>
+        <article className={s.plusPlan}><p className={s.kicker}>{nlLanding.plusPlanKicker}</p><h3>{nlLanding.plusPlanTitle}</h3><p className={s.price}>€{riderPlans.plusMonthlyEur.toFixed(2).replace(".", ",")} <span>{nlLanding.plusPlanPriceSuffix}</span></p><ul>{nlLanding.plusPlanItems.map(item => <li key={item}>{item}</li>)}</ul><StoreBadges location="plus-plan" locale="nl" /><p className={s.planNote}>{nlLanding.plusPlanNote} <Link href="/app-terms#subscriptions">{nlLanding.subscriptionLink}</Link>.</p></article>
       </div>
     </section>
 
