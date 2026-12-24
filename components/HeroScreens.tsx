@@ -6,13 +6,24 @@ import s from "@/app/home.module.css";
 
 // Approved iPhone captures with illustrative records; source provenance is retained
 // in docs/RELEASE-ASSETS-2026-10-26.json. Desktop keeps the static composition.
-const phones = [
+const ukPhones = [
   { screen: "01-service-history-capture", position: "history", label: "service history", alt: "Illustrative iPhone preview of private service history, mileage and maintenance notes" },
   { screen: "03-service-plan-capture", position: "plan", label: "motorcycle and service plan", alt: "Illustrative iPhone preview of a motorcycle record and next service plan" },
   { screen: "02-mot-history-capture", position: "mot", label: "MOT history", alt: "Illustrative iPhone preview of available MOT results and advisories" },
 ];
 
-export function HeroScreens() {
+type HeroPhone = { screen: string; position: string; label: string; alt: string; src?: string; webp?: string };
+
+const nlCopy = {
+  groupLabel: "2Shocks iPhone-appvoorbeelden met voorbeeldgegevens",
+  viewLabel: (label: string) => `Bekijk ${label} in volledige resolutie (opent in een nieuw tabblad)`,
+  statusLabel: (label: string, index: number, total: number) => `${label}-voorbeeld, ${index} van ${total}`,
+};
+
+export function HeroScreens({ phones = ukPhones, locale = "en" }: { phones?: readonly HeroPhone[]; locale?: "en" | "nl" }) {
+  const groupLabel = locale === "nl" ? nlCopy.groupLabel : "2Shocks iPhone app previews with example records";
+  const viewLabel = locale === "nl" ? nlCopy.viewLabel : (label: string) => `View ${label} at full resolution (opens in a new tab)`;
+  const statusLabel = locale === "nl" ? nlCopy.statusLabel : (label: string, index: number, total: number) => `${label} preview, ${index} of ${total}`;
   const [mobile, setMobile] = useState(false);
   const [active, setActive] = useState(0);
   const [drag, setDrag] = useState(0);
@@ -50,7 +61,7 @@ export function HeroScreens() {
     }
   }
 
-  return <div className={s.heroArtwork} role="group" aria-label="2Shocks iPhone app previews with example records"
+  return <div className={s.heroArtwork} role="group" aria-label={groupLabel}
     aria-roledescription={mobile ? "carousel" : undefined} data-dragging={drag !== 0}
     style={{ "--swipe-offset": `${drag}px` } as CSSProperties}
     onPointerDown={event => {
@@ -83,23 +94,25 @@ export function HeroScreens() {
       select(next, true);
     }}>
     <div className={s.artworkPlate} aria-hidden="true" />
-    {phones.map(({ screen, position, label, alt }, index) => {
+    {phones.map(({ screen, position, label, alt, src, webp }, index) => {
       const offset = (index - active + phones.length) % phones.length;
+      const png = src ?? `/screens/store-2026-10-22/${screen}.png`;
+      const webpSrc = webp ?? `/screens/web/${screen}.webp`;
       return <a key={screen} ref={element => { links.current[index] = element; }} className={s.artworkPhone} data-screen={position}
         data-mobile-position={offset === 0 ? "active" : offset === 1 ? "next" : "previous"}
-        href={`/screens/store-2026-10-22/${screen}.png`} target="_blank" rel="noopener" draggable={false}
+        href={png} target="_blank" rel="noopener" draggable={false}
         tabIndex={mobile && index !== active ? -1 : 0}
         onFocus={() => { if (mobile) select(index); }}
         aria-current={mobile && index === active ? "true" : undefined}
-        aria-label={`View ${label} at full resolution (opens in a new tab)`}>
+        aria-label={viewLabel(label)}>
         <picture>
-          <source srcSet={`/screens/web/${screen}.webp`} type="image/webp" />
-          <Image src={`/screens/store-2026-10-22/${screen}.png`} alt={alt} width={1206} height={2622}
+          <source srcSet={webpSrc} type="image/webp" />
+          <Image src={png} alt={alt} width={1206} height={2622}
             unoptimized loading={index === 0 ? "eager" : "lazy"} fetchPriority={index === 0 ? "high" : "low"}
             sizes="(max-width: 600px) 62vw, (max-width: 1200px) 30vw, 320px" draggable={false} />
         </picture>
       </a>;
     })}
-    <span className={s.artworkStatus} aria-live="polite" aria-atomic="true">{mobile ? `${phones[active].label} preview, ${active + 1} of ${phones.length}` : ""}</span>
+    <span className={s.artworkStatus} aria-live="polite" aria-atomic="true">{mobile ? statusLabel(phones[active].label, active + 1, phones.length) : ""}</span>
   </div>;
 }

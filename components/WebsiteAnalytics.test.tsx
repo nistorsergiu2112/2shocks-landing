@@ -34,7 +34,7 @@ describe("Google Play measurement", () => {
     const view = setup();
     fireEvent.click(view.getByText("Download"));
     expect(analytics.track).toHaveBeenCalledExactlyOnceWith("google_play_click", {
-      page: "/guides/motorcycle-service-plan", location: "guide",
+      page: "/guides/motorcycle-service-plan", location: "guide", market: "uk",
     });
   });
 

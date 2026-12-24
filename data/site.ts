@@ -14,7 +14,7 @@ export type ScreenshotAsset = {
 };
 
 export const googlePlayUrl = "https://play.google.com/store/apps/details?id=com.twoshocks.app";
-export const appStoreUrl = "https://apps.apple.com/gb/app/2shocks-motorbike-maintenance/id6823775741";
+export const appStoreUrl = "https://apps.apple.com/app/2shocks-motorbike-maintenance/id6823775741";
 
 export type ContactDetails = { email: string; socialLinks: [] };
 
@@ -39,11 +39,12 @@ export const legalEntity: LegalEntity = {
   registeredOffice: "2 Spring Corner, High Street, TW13 4PA, Feltham, United Kingdom",
 };
 
-// UK reference price; the store supplies applicable pricing and renewal terms.
+// UK and Netherlands reference prices; the store checkout price is authoritative.
 export const riderPlans = {
   freeBikes: 1,
   plusBikes: 20,
   plusMonthlyGbp: 3.99,
+  plusMonthlyEur: 4.79,
 } as const;
 
 export const features: Feature[] = [

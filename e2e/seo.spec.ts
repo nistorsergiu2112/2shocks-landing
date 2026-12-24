@@ -27,7 +27,7 @@ test("all guides have accessible tables, matching editorial dates and direct dow
       }
     }
     await expect(page.locator('main a[data-store-location="guide"]')).toHaveAttribute("href", "https://play.google.com/store/apps/details?id=com.twoshocks.app");
-    await expect(page.locator("main").getByRole("link", { name: "Download on the App Store UK only" })).toHaveAttribute("href", "https://apps.apple.com/gb/app/2shocks-motorbike-maintenance/id6823775741");
+    await expect(page.locator("main").getByRole("link", { name: "Download on the App Store" })).toHaveAttribute("href", "https://apps.apple.com/app/2shocks-motorbike-maintenance/id6823775741");
     const result = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
     expect(result.violations).toEqual([]);
   }
@@ -66,8 +66,8 @@ test("store clicks report only page and location and still navigate directly", a
   }
   await expect.poll(() => events.length).toBe(2);
   expect(events).toEqual([
-    { name: "google_play_click", data: { page: "/", location: "hero" } },
-    { name: "google_play_click", data: { page: "/guides/motorcycle-service-plan", location: "guide" } },
+    { name: "google_play_click", data: { page: "/", location: "hero", market: "uk" } },
+    { name: "google_play_click", data: { page: "/guides/motorcycle-service-plan", location: "guide", market: "uk" } },
   ]);
   await page.goto("/privacy");
   await page.getByRole("button", { name: "Turn off website statistics", exact: true }).click();

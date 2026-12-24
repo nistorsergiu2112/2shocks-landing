@@ -26,6 +26,9 @@
 .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 35px; margin-top: 48px; }
 .stepVisual { height: 176px; display: flex; align-items: center; justify-content: center; background: #f7f7f8; border-radius: 16px; margin-bottom: 26px; padding: 18px; }
 .plate { font-family: var(--display); background: var(--plate); border: 2px solid var(--ink); border-radius: 7px; padding: 5px 19px; font-size: 30px; font-weight: 750; letter-spacing: .03em; box-shadow: 0 5px 0 #e5e5e9; }
+.nlPlate { display: inline-flex; align-items: stretch; overflow: hidden; font-family: var(--display); background: #f7d117; border: 2px solid var(--ink); border-radius: 7px; font-size: 28px; font-weight: 750; letter-spacing: .04em; box-shadow: 0 5px 0 #e5e5e9; }
+.nlPlateStrip { display: grid; place-items: end center; min-width: 28px; padding: 14px 5px 6px; background: #003399; color: #fff; font-size: 11px; font-weight: 700; letter-spacing: .08em; }
+.nlPlateValue { display: grid; place-items: center; padding: 6px 16px; }
 .identity { display: grid; gap: 6px; text-align: left; }
 .identity small { font-size: 12px; font-weight: 600; letter-spacing: .01em; color: #575760; }
 .identity strong { font: 650 21px var(--display); letter-spacing: -.035em; }
@@ -159,6 +162,7 @@
 @media (min-width: 601px) and (max-width: 900px) { .steps { grid-template-columns: 1fr; } .steps article { display: grid; grid-template-columns: 240px 1fr; column-gap: 28px; } .stepVisual { grid-row: 1 / 4; margin-bottom: 0; } .steps p { max-width: none; } }
 @media (max-width: 600px) { .featureText > p:not(.kicker) { font-size: 17px; } .steps p { font-size: 16px; } .freePlan .price { margin-bottom: 0; } .planHeader { font-size: 11px; } .planOptions { gap: 18px; } }
 
+.marketAvailability { margin: 14px 0 0; font-size: 14px; font-weight: 600; color: #3f3f48; }
 .heroNote { display: flex; flex-direction: column; align-items: center; gap: 9px; margin-top: 24px; }
 .heroNote strong { font-size: 17px; font-weight: 650; color: var(--ink); padding: 5px 12px; background: #fff1bb; border-radius: 6px; }
 .heroNote > span { font-size: 13px; }

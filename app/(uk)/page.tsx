@@ -8,14 +8,14 @@ import { BoltMark } from "@/components/Brand";
 import { PhoneShowcase } from "@/components/PhoneShowcase";
 import { StoreBadges } from "@/components/StoreBadges";
 import { contact, riderPlans } from "@/data/site";
-import s from "./home.module.css";
+import s from "../home.module.css";
 
-export const metadata = pageMetadata("Motorbike Maintenance App UK & Service Log | 2Shocks", "Keep service history, available MOT records, mileage and plans in one motorbike maintenance app for UK riders. Start free on Android or iPhone (UK only).", "/", true);
+export const metadata = pageMetadata("Motorbike Maintenance App UK & Service Log | 2Shocks", "Keep service history, available MOT test records, mileage and plans in one motorbike maintenance app for UK riders. Start free on Android or iPhone.", "/", true, "en_GB");
 
 const questions = [
   ["Is 2Shocks free?", "Yes. Start free with one active motorcycle, service history, available MOT records, mileage, service plans, garage sheets and automatic bike alerts. Remove your active bike and add another without upgrading. Plus adds up to 20 active motorcycles, custom reminders and an ad-free experience."],
   ["Do I need an account?", "Yes. An account and internet connection are required. Free saves one active motorcycle at a time. You can remove it and save another number plate without upgrading. It includes number-plate lookup, motorcycle details, MOT history, parts matching, service plans, service-history entries, garage sheets, automatic bike alerts and email enquiry preparation. Plus adds up to 20 active motorcycles, custom reminders and an ad-free experience."],
-  ["Where can I download it?", "Android is publicly available on Google Play. The iPhone app is publicly available on the App Store in the UK only. Vehicle lookup is designed for UK motorcycle registrations; data coverage varies by motorcycle."],
+  ["Where can I download it?", "Android is publicly available on Google Play. The iPhone app is publicly available on the App Store. 2Shocks is available on iOS and Android in the UK and the Netherlands. Vehicle lookup is designed for UK motorcycle registrations; data coverage varies by motorcycle."],
   ["Who is 2Shocks for?", "UK motorcycle owners who want to keep track of their bike and prepare for maintenance. Whether you’ve just bought a used bike or have owned yours for years, start with its registration and confirm the details we find. Coverage and available information vary by motorcycle."],
   ["Will the app show ads?", "Advertising is enabled in the current production build configuration, subject to eligibility and provider availability. Eligible adult Free riders may see Google AdMob banners on Home, Garage, Parts and Service. Plus, under-18 and unknown-age riders receive no ads. Refusing consent keeps app access but may still permit limited ads under Google UMP privacy signals. Advertising choices and separate optional measurement controls are in Profile → Privacy."],
   ["What is a motorcycle passport?", "Your bike record in 2Shocks: its identity, available MOT history, the maintenance you record and your saved service plans. Official records and information you add are labelled separately. It isn’t proof of ownership or an independently verified full service history."],
@@ -32,10 +32,11 @@ export default function Home() {
     <section className={s.hero}>
       <div className={s.heroInner}>
       <div className={s.heroCopy}>
-      <p className={s.launch}><strong><i aria-hidden="true" />Android and iPhone</strong><span>Built for UK riders</span></p>
+      <p className={s.launch}><strong><i aria-hidden="true" />Android and iPhone</strong><span>Built for UK motorbike riders</span></p>
       <h1>Your motorbike’s <br />service book, <br /><span>on your phone.</span></h1>
       <p className={s.lede}>2Shocks is a motorbike maintenance app for UK riders. Keep your motorcycle’s service history, available MOT records, mileage and maintenance plans together. Start free with one active motorcycle.</p>
       <div className={s.heroActions}><StoreBadges location="hero" /><a className={s.secondaryLink} href="#features">Explore the app <span aria-hidden="true">↓</span></a></div>
+      <p className={s.marketAvailability}>Live in 🇬🇧 UK & 🇳🇱 Netherlands</p>
       <p className={s.heroNote}><strong>Free for one active motorcycle</strong><span><a href="#plans">Compare Free & Plus</a></span></p>
       </div>
       <HeroScreens />

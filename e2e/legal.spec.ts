@@ -13,7 +13,7 @@ test("public rider policies, deletion and support are readable and accessible", 
     const response = await page.goto(path);
     expect(response?.status()).toBe(200);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(title);
-    await expect(page.locator("main")).toContainText(path === "/delete-account" ? "21 October 2026" : "3 December 2026");
+    await expect(page.locator("main")).toContainText(path === "/delete-account" ? "21 October 2026" : path === "/support" ? "3 December 2026" : "22 December 2026");
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `https://www.2shocks.com${path}`);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
