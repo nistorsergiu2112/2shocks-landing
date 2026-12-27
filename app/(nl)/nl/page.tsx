@@ -121,6 +121,7 @@ export default function DutchHome() {
     <section className={s.closing} id="launch">
       <div className={s.closingSymbol}><BoltMark compact={false} /></div><p className={s.kicker}>{nlLanding.closingKicker}</p><h2>{nlLanding.closingTitle}<br />{nlLanding.closingTitleMuted}</h2><p>{nlLanding.closingBody}<br />{nlLanding.closingBodyMuted}</p>
 
+      <p className={s.launchHelp}>De zoekgrens voor garages is gebaseerd op CBS Gebiedsindelingen 2025 van CBS en Kadaster. 2Shocks heeft de gebieden samengevoegd, de kustgrens verruimd en de kaart vereenvoudigd en afgerond. <a href="https://creativecommons.org/licenses/by/4.0/deed.nl">CC BY 4.0</a> · <Link href="/support#nl-map">Bron en bewerkingen</Link></p>
       <p className={s.launchHelp}>2 SHOCKS LTD is gevestigd in het Verenigd Koninkrijk en heeft geen EU-vestiging of aangestelde EU-vertegenwoordiger voor privacyzaken. Mail voor privacyvragen naar <a href={`mailto:${contact.email}`}>{contact.email}</a>.</p>
       <p className={s.launchHelp}>{nlLanding.launchHelp}</p>
       <p className={s.launchFallback}>{nlLanding.launchFallback} <a href={`mailto:${contact.email}`}>{contact.email}</a>. <a href="/privacy">{nlLanding.privacyPolicy}</a></p>

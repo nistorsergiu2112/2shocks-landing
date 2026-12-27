@@ -5,6 +5,20 @@ is a pre-launch preview without Dutch downloads or a confirmed Plus price.
 Restore download links and update the status only after verifying both stores. The mobile and backend changes are merged;
 the backend boundary correction is deployed.
 
+## Follow-up after the store submissions
+
+- Google Play reported the UK update published on 27 December. Android 21
+  and iOS 22 predate the four mobile fixes. Do not rely on either build for
+  Dutch launch testing.
+- Railway reported success for backend 9f36d95. Neon production recorded
+  20261227230000_exact_kilometre_readings as finished and all three integer
+  columns exist. Existing readings were not backfilled.
+- Production builds Android 22 and iOS 23 were requested from 2269298.
+  Test a fresh 1,000 km entry after reopening the bike, plan and record,
+  coastal searches including Vlissingen, Dutch service history and Back
+  navigation. Confirm actual search results on production. Verify the
+  published support credit for CBS and Kadaster before Dutch distribution.
+
 ## Verified on 26–27 December 2026
 
 - Apple identifies 2 SHOCKS LTD as a trader for the app. The live app is
