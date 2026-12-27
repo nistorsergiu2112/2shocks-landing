@@ -2,8 +2,8 @@
 
 This is a release working record, not legal approval. The Dutch website branch
 describes the app as available in the Netherlands and must not be published
-until that statement is true. App and backend changes are in separate release
-worktrees and have not yet been deployed.
+until that statement is true. The mobile and backend changes are merged;
+the backend boundary correction is deployed.
 
 ## Verified on 26–27 December 2026
 
@@ -54,10 +54,11 @@ worktrees and have not yet been deployed.
   submission `f1638597-2914-485f-b2d2-beab0b9b9c00` reports FINISHED; Apple
   processing succeeded and its internal state is READY_FOR_BETA_TESTING.
   Assignment to a TestFlight group is not yet confirmed.
-- App Store Connect now has iOS 1.1.0 build 22 in a draft submission, with
-  English and Dutch descriptions and release notes; it has not been submitted
-  for review. Manual release is selected. Review-account sign-in and the final
-  production flows still require testing.
+- App Store Connect shows iOS 1.1.0 build 22 as Waiting for Review, submitted
+  27 December 2026, with English and Dutch descriptions and release notes.
+  Manual release is selected. The owner confirmed the existing review account
+  is dedicated and its sign-in has been verified; the remaining production
+  flows and first-time Apple sign-in still require testing.
 - A direct public vehicle-data lookup for the provided `97-MT-NR` returned a
   BMW R 1300 GS classified as a motorcycle. This does not verify the app's
   authenticated production lookup or matching behaviour.
@@ -66,10 +67,14 @@ worktrees and have not yet been deployed.
   subscription renewal wording. `jarsigner -verify` reports the archive is
   verified, with self-signed-certificate and archive-order warnings; this does
   not establish successful device testing. Google Play accepted the bundle and
-  version 21 (1.1.0), with English and Dutch release notes, is saved in
-  Publishing overview as a production change not yet submitted for review.
-  Play warns there is no deobfuscation file. Managed publishing is off, and
-  the saved release is configured for a full rollout after approval.
+  version 21 (1.1.0), with English and Dutch release notes, is in review.
+  Play warns there is no deobfuscation file. The owner chose automatic
+  publishing, so a full rollout to the currently targeted UK may follow
+  approval. English and Dutch listing text is saved as a separate draft.
+- Backend PR #6 was merged as `4a23ca9b` and deployed as Railway deployment
+  `f4fdbf45-5a38-491e-addc-5f61f33e842f`. A Railway verifier received HTTP
+  200 from the production health endpoint; this does not verify an
+  authenticated garage search. Mobile PR #5 was merged as `a931b4a`.
 - The mobile typecheck, lint and 159 tests pass; the backend boundary suite
   passes 42 tests and the backend build includes the revised boundary. The
   website's 31 unit tests, build, SEO checks and affected browser regressions
@@ -98,11 +103,11 @@ worktrees and have not yet been deployed.
    service plans in km, the same registration in both countries, garage
    searches, purchases/restores and notification and deletion paths. Do not
    use a real rider account or a live paid purchase as a disposable test.
-5. Promote and verify the backend's matching Netherlands boundary before
-   shipping the app boundary. Enable the Netherlands in each store only in
-   coordination with the approved NL-capable build, since doing so now would
-   expose the UK-only live build. Verify Apple price and store listings, then
-   submit the exact candidate and release the landing page when available.
+5. Test the deployed backend's matching Netherlands boundary end to end.
+   Enable the Netherlands in each store only in coordination with the approved
+   NL-capable build, since doing so now would expose the UK-only live build.
+   Verify Apple price and store listings, and release the landing page when
+   availability and the legal checks are complete.
 
 No audit or automated test can guarantee the absence of legal gaps. Do not
 mark this record complete without current evidence for each item.
