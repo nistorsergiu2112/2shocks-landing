@@ -43,8 +43,8 @@ export function Header() {
         <nav className="desktop-nav" aria-label={nl ? "Hoofdnavigatie" : "Primary navigation"}>
           {links.filter(([, href]) => sectionHrefs.includes(href)).map(([label, href]) => <a href={href} key={href}>{label}</a>)}
           <MarketSwitcher />
-          <a className="nav-contact" href={googlePlayUrl} data-store-location="header-desktop">{nl ? "Downloaden via Google Play" : "Get it on Google Play"}</a>
-          <a className="nav-contact" href={appStoreUrl} data-store-location="header-desktop" data-store="app-store">App Store</a>
+          {!nl && <><a className="nav-contact" href={googlePlayUrl} data-store-location="header-desktop">Get it on Google Play</a>
+          <a className="nav-contact" href={appStoreUrl} data-store-location="header-desktop" data-store="app-store">App Store</a></>}
         </nav>
         <div className="header-actions">
           <MarketSwitcher />
@@ -52,8 +52,8 @@ export function Header() {
             <summary aria-label={nl ? "Navigatie openen" : "Open navigation"}><span /><span /></summary>
             <nav aria-label={nl ? "Mobiele navigatie" : "Mobile navigation"} onClick={() => { if (menu.current) menu.current.open = false; }}>
               {links.map(([label, href]) => <a href={href} key={href}>{label}</a>)}
-              <a href={googlePlayUrl} data-store-location="header-mobile">{nl ? "Downloaden via Google Play" : "Get it on Google Play"}</a>
-              <a href={appStoreUrl} data-store-location="header-mobile" data-store="app-store">App Store</a>
+              {!nl && <><a href={googlePlayUrl} data-store-location="header-mobile">Get it on Google Play</a>
+              <a href={appStoreUrl} data-store-location="header-mobile" data-store="app-store">App Store</a></>}
             </nav>
           </details>
         </div>

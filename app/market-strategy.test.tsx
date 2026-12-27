@@ -54,11 +54,11 @@ describe("country switcher pill", () => {
     const { rerender } = render(<Footer />);
     expect(screen.getByRole("link", { name: /United Kingdom/ })).toHaveAttribute("href", "/");
     expect(screen.getByRole("link", { name: /Nederland/ })).toHaveAttribute("href", "/nl");
-    expect(screen.getByText("Live in the UK and Netherlands. More European countries coming.")).toBeInTheDocument();
+    expect(screen.getByText("Available in the UK. Dutch launch in preparation.")).toBeInTheDocument();
 
     navigation.pathname = "/nl";
     rerender(<Footer />);
-    expect(screen.getByText("Live in Nederland en het VK. Meer Europese landen volgen.")).toBeInTheDocument();
+    expect(screen.getByText("Beschikbaar in het VK. De Nederlandse lancering is in voorbereiding.")).toBeInTheDocument();
   });
 });
 
@@ -97,14 +97,14 @@ describe("hero availability and copy guardrails", () => {
     navigation.pathname = "/";
     const uk = render(<Home />);
     expect(screen.getByText("Built for UK motorbike riders")).toBeInTheDocument();
-    const ukCue = screen.getByText("Live in 🇬🇧 UK & 🇳🇱 Netherlands");
+    const ukCue = screen.getByText("Live in the UK · Dutch launch in preparation");
     expect(ukCue.closest("a")).toBeNull();
     uk.unmount();
 
     navigation.pathname = "/nl";
     render(<NlHome />);
     expect(screen.getByText("Voor Nederlandse motorrijders")).toBeInTheDocument();
-    const nlCue = screen.getByText("Nu in 🇳🇱 Nederland & 🇬🇧 VK");
+    const nlCue = screen.getByText("Nog niet te downloaden in Nederland");
     expect(nlCue.closest("a")).toBeNull();
     expect(screen.getByText(/bekijk onderdelensuggesties en houd je eigen onderhoudsgegevens/i)).toBeInTheDocument();
     expect(screen.getAllByText(/Marktplaats/).length).toBeGreaterThan(0);
@@ -119,11 +119,12 @@ describe("hero availability and copy guardrails", () => {
     expect(container.textContent).not.toMatch(/\bRDW\b/i);
   });
 
-  it("uses euro pricing on the Dutch plans section", () => {
+  it("withholds unconfirmed Dutch pricing and downloads", () => {
     navigation.pathname = "/nl";
     render(<NlHome />);
     expect(screen.getByText(/€0/)).toBeInTheDocument();
-    expect(screen.getAllByText(/€4,79/).length).toBeGreaterThan(0);
+    expect(screen.queryByText(/€4,79/)).not.toBeInTheDocument();
+    expect(document.querySelector("[data-store-location]")).toBeNull();
     expect(screen.queryByText(/€4\.79/)).not.toBeInTheDocument();
     expect(screen.queryByText(/£3\.99/)).not.toBeInTheDocument();
   });

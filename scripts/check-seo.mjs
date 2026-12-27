@@ -53,8 +53,8 @@ for (const url of urls) {
     }
   }
   for (const link of doc.querySelectorAll(`a[href="${playUrl}"]`)) assert.ok(link.dataset.storeLocation, `Unmeasured store link on ${url}`);
-  const downloadLocations = ["footer"];
-  if (path === "/" || path === "/nl") downloadLocations.push("hero", "free-plan", "plus-plan", "closing");
+  const downloadLocations = path === "/nl" ? [] : ["footer"];
+  if (path === "/") downloadLocations.push("hero", "free-plan", "plus-plan", "closing");
   if (path === "/guides") downloadLocations.push("guide-index");
   if (path.startsWith("/guides/")) downloadLocations.push("guide");
   if (path === "/support") downloadLocations.push("support");
@@ -66,7 +66,7 @@ for (const url of urls) {
     assert.equal(appStoreLink.querySelector("img")?.alt, "Download on the App Store");
     assert.doesNotMatch(appStoreLink.textContent, /UK only|Alleen VK|alleen VK/i, `Stale App Store availability label at ${location} on ${url}`);
   }
-  for (const location of ["header-desktop", "header-mobile"]) {
+  for (const location of path === "/nl" ? [] : ["header-desktop", "header-mobile"]) {
     const playLink = doc.querySelector(`a[href="${playUrl}"][data-store-location="${location}"]`);
     const appStoreLink = playLink?.parentElement.querySelector(`a[href="${appStoreUrl}"]`);
     assert.ok(appStoreLink, `Missing store links at ${location} on ${url}`);
@@ -83,6 +83,7 @@ for (const url of urls) {
     assert.ok(doc.querySelector('a[href="/nl"][hreflang="nl-NL"]'), `Missing NL market switch on ${url}`);
   }
   if (path === "/nl") {
+    assert.equal(doc.querySelector(`a[href="${playUrl}"],a[href="${appStoreUrl}"],[data-store-location]`), null);
     assert.equal(doc.documentElement.lang, "nl", "Missing Dutch html lang on /nl");
     assert.equal(doc.querySelector('meta[property="og:locale"]')?.content, "nl_NL");
     const copy = visibleCopy(doc);
@@ -91,7 +92,7 @@ for (const url of urls) {
     assert.doesNotMatch(copy, /\bMOT\b/, "MOT must not appear on /nl");
     assert.doesNotMatch(copy, /—/, "Em dashes must not appear on /nl");
     assert.ok(doc.querySelector(".market-pill"), "Missing market pill on /nl");
-    assert.ok(doc.querySelector("main").textContent.includes("Nu in 🇳🇱 Nederland & 🇬🇧 VK"));
+    assert.ok(doc.querySelector("main").textContent.includes("Nog niet te downloaden in Nederland"));
     assert.ok(doc.querySelector("main").textContent.includes("18-MX-RB"));
     assert.ok(doc.querySelector("main").textContent.includes("kenteken"));
   }
@@ -120,7 +121,7 @@ assert.ok(home.querySelector('a[href="/guides/motorcycle-service-plan"]'));
 assert.equal(home.title, "Motorbike Maintenance App UK & Service Log | 2Shocks");
 assert.ok(home.querySelector("main").textContent.includes("2Shocks is a motorbike maintenance app for UK riders."));
 assert.ok(home.querySelector("main").textContent.includes("Built for UK motorbike riders"));
-assert.ok(home.querySelector("main").textContent.includes("Live in 🇬🇧 UK & 🇳🇱 Netherlands"));
+assert.ok(home.querySelector("main").textContent.includes("Live in the UK · Dutch launch in preparation"));
 assert.ok(home.querySelector(".market-pill"));
 assert.equal(home.querySelectorAll('a[href*="testflight"], form').length, 0);
 const app = graph.find(node => node["@type"] === "MobileApplication");

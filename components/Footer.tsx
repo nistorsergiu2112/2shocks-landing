@@ -14,9 +14,9 @@ export function Footer() {
     <footer className="site-footer">
       <div className="footer-main">
         <div className="footer-brand"><Brand href={nl ? "/nl" : "/"} /><p>{nl ? <>Het onderhoudsboekje van je motor,<br />op je telefoon.</> : <>Your motorbike’s service book,<br />on your phone.</>}</p>
-          <StoreBadges location="footer" locale={nl ? "nl" : "en"} />
+          {!nl && <StoreBadges location="footer" />}
           <MarketSwitcher variant="footer" location="footer" />
-          <p className="market-momentum">{nl ? "Live in Nederland en het VK. Meer Europese landen volgen." : "Live in the UK and Netherlands. More European countries coming."}</p>
+          <p className="market-momentum">{nl ? "Beschikbaar in het VK. De Nederlandse lancering is in voorbereiding." : "Available in the UK. Dutch launch in preparation."}</p>
           <div className="footer-socials" aria-label="Social profiles">
             <span className="social-placeholder" role="img" aria-label="X (unavailable)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.6 5.5 22H2.3l8.2-9.4L.8 2h6.5l4.5 6.7L18.9 2Zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20Z" /></svg></span>
             <a className="social-link social-link-facebook" href="https://www.facebook.com/profile.php?id=61596372124536" target="_blank" rel="noopener noreferrer" aria-label="2Shocks on Facebook (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 22v-9h3l.5-3.5H14V7.3c0-1 .3-1.8 1.8-1.8h1.9V2.3A23 23 0 0 0 15 2c-2.8 0-4.7 1.7-4.7 4.9v2.6H7V13h3.3v9H14Z" /></svg></a>
@@ -30,7 +30,7 @@ export function Footer() {
         </div>
       </div>
       <div className="footer-company"><div><strong>{legalEntity.name}</strong><span>{nl ? `Geregistreerd in Engeland & Wales · Nr. ${legalEntity.companyNumber}` : `Registered in England & Wales · No. ${legalEntity.companyNumber}`}</span></div><p><span>{nl ? "Statutaire zetel" : "Registered office"}</span>{legalEntity.registeredOffice}</p></div>
-      <div className="footer-base"><span>© {new Date().getFullYear()} 2Shocks</span><span>{nl ? "Gemaakt voor rijders. Begonnen in het VK, nu ook voor Nederland." : "Built for riders. Starting in the UK."}</span></div>
+      <div className="footer-base"><span>© {new Date().getFullYear()} 2Shocks</span><span>{nl ? "Gemaakt voor motorrijders. Begonnen in het VK." : "Built for riders. Starting in the UK."}</span></div>
     </footer>
   );
 }

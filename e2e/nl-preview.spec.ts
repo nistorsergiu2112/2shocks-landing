@@ -1,0 +1,10 @@
+import { expect, test } from "@playwright/test";
+
+test("Dutch preview explains availability and provides a direct privacy contact", async ({ page }) => {
+  await page.goto("/nl");
+  await expect(page.getByText("Nog niet te downloaden in Nederland")).toBeVisible();
+  await expect(page.locator('a[href*="apps.apple.com"], a[href*="play.google.com"]')).toHaveCount(0);
+  await expect(page.locator("main")).not.toContainText(/€4[.,](79|99)/);
+  await expect(page.getByText(/geen EU-vestiging/).getByRole("link")).toHaveAttribute("href", "mailto:info@2shocks.com");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+});

@@ -1,8 +1,8 @@
 # Netherlands release review
 
 This is a release working record, not legal approval. The Dutch website branch
-describes the app as available in the Netherlands and must not be published
-until that statement is true. The mobile and backend changes are merged;
+is a pre-launch preview without Dutch downloads or a confirmed Plus price.
+Restore download links and update the status only after verifying both stores. The mobile and backend changes are merged;
 the backend boundary correction is deployed.
 
 ## Verified on 26–27 December 2026
