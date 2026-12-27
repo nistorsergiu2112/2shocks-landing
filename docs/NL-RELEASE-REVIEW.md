@@ -38,6 +38,12 @@ the backend boundary correction is deployed.
 - RevenueCat's default monthly offering maps both the Apple monthly product
   and the Play `rider_plus:monthly` product. End-to-end store purchases,
   restores, expiry and backend entitlement synchronisation remain unverified.
+- The mobile release source enables the in-app deletion request and status
+  flow for the exact production API, Clerk and authentication configuration
+  in the production EAS profile. The October legal pre-review's email-only
+  observation describes an earlier build. Configuration and source do not
+  establish that requests, provider erasure or completion notices work in
+  production; verify those with disposable data and provider records.
 - Production-profile candidate builds were started as Android version code 21
   (`f89a59c0-1274-4695-963b-9e3f3fca3c07`) and iOS build 22
   (`aac98661-dc4e-4f90-9a4a-90b7837dc04c`), both version 1.1.0. They were
