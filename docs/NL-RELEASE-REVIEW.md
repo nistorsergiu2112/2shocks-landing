@@ -84,11 +84,13 @@ the backend boundary correction is deployed.
 
 ## Open before Netherlands launch
 
-1. Determine whether the UK company has an EU establishment for the relevant
-   processing, or must appoint a GDPR Article 27 representative. The owner
-   has not confirmed an appointment or exemption. The EDPB says the
-   occasional-processing exception is narrow and representatives must be
-   identified to data subjects where applicable:
+1. The owner confirmed that the company has no EU office and no EU
+   representative. Obtain qualified advice on Article 27 and appoint a
+   representative if required before targeting Dutch users; obtain the
+   representative's public identity and contact details for the privacy
+   notice. Regular app account processing appears unlikely to qualify for
+   the narrow occasional-processing exception. The EDPB guidance explains
+   that exception and the information to provide to data subjects:
    https://www.edpb.europa.eu/system/files/documents/files/file1/edpb_guidelines_3_2018_territorial_scope_after_public_consultation_en_1.pdf
 2. Obtain qualified review of the Dutch consumer and privacy notices and the
    actual store checkout/receipt, including cancellation, withdrawal and
