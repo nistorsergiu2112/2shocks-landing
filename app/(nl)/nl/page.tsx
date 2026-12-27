@@ -39,7 +39,7 @@ export default function DutchHome() {
       <h2>{nlLanding.howTitle}<br /><span>{nlLanding.howTitleMuted}</span></h2>
       <p className={s.mobileIntro}>{nlLanding.mobileIntro}</p>
       <div className={`${s.steps} ${s.desktopDetail}`}>
-        <article><div className={s.stepVisual}><span className={s.nlPlate} data-plate="nl"><span className={s.nlPlateStrip} aria-hidden="true">NL</span><span className={s.nlPlateValue}>{nlPlate}</span></span></div><span className={s.stepNumber}>{nlLanding.steps[0].number}</span><h3>{nlLanding.steps[0].title}</h3><p>{nlLanding.steps[0].body}</p></article>
+        <article><div className={s.stepVisual}><span className={s.nlPlate} data-plate="nl" aria-label="Fictief kenteken"><span className={s.nlPlateStrip} aria-hidden="true">NL</span><span className={s.nlPlateValue}>{nlPlate}</span></span></div><span className={s.stepNumber}>{nlLanding.steps[0].number}</span><h3>{nlLanding.steps[0].title}</h3><p>{nlLanding.steps[0].body}</p></article>
         <article><div className={s.stepVisual}><div className={s.identity}><small>{nlLanding.recordLabel}</small><strong>Honda CBR1000RR</strong><span>{nlLanding.recordMeta}</span></div></div><span className={s.stepNumber}>{nlLanding.steps[1].number}</span><h3>{nlLanding.steps[1].title}</h3><p>{nlLanding.steps[1].body}</p></article>
         <article><div className={s.stepVisual}><div className={s.passportSymbol}><BoltMark compact={false} /><span>{nlLanding.nextService}<br /><strong>{nlLanding.nextServiceStrong}</strong></span></div></div><span className={s.stepNumber}>{nlLanding.steps[2].number}</span><h3>{nlLanding.steps[2].title}</h3><p>{nlLanding.steps[2].body}</p></article>
       </div>

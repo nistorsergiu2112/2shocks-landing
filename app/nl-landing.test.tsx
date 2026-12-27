@@ -45,8 +45,8 @@ describe("Dutch /nl landing", () => {
 
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/onderhoudsboekje/i);
     expect(screen.getAllByText(/kenteken/i).length).toBeGreaterThan(0);
-    expect(screen.getAllByText("18-MX-RB").length).toBeGreaterThan(0);
-    expect(document.querySelector("[data-plate='nl']")).toHaveTextContent("18-MX-RB");
+    expect(screen.getAllByText("00-XX-XX").length).toBeGreaterThan(0);
+    expect(document.querySelector("[data-plate='nl']")).toHaveTextContent("00-XX-XX");
     expect(screen.getAllByText(/olie/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/filters/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/remblokken/i).length).toBeGreaterThan(0);

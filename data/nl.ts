@@ -1,11 +1,11 @@
 import type { Feature } from "@/data/site";
 
-export const nlPlate = "18-MX-RB";
+export const nlPlate = "00-XX-XX";
 
 export const nlLanding = {
   launchPrimary: "In voorbereiding",
   launchSecondary: "Voor Nederlandse motorrijders",
-  lede: "Vul je kenteken in, bijvoorbeeld 18-MX-RB, en bevestig je motor. Bekijk onderdelensuggesties en houd je eigen onderhoudsgegevens en plannen bij elkaar.",
+  lede: "Vul je eigen kenteken in en bevestig je motor. Bekijk onderdelensuggesties en houd je eigen onderhoudsgegevens en plannen bij elkaar.",
   explore: "Bekijk de app",
   freeNote: "Gratis voor één actieve motor",
   comparePlans: "Vergelijk Free & Plus",

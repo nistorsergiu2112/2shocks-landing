@@ -93,7 +93,7 @@ for (const url of urls) {
     assert.doesNotMatch(copy, /—/, "Em dashes must not appear on /nl");
     assert.ok(doc.querySelector(".market-pill"), "Missing market pill on /nl");
     assert.ok(doc.querySelector("main").textContent.includes("Nog niet te downloaden in Nederland"));
-    assert.ok(doc.querySelector("main").textContent.includes("18-MX-RB"));
+    assert.ok(doc.querySelector("main").textContent.includes("00-XX-XX"));
     assert.ok(doc.querySelector("main").textContent.includes("kenteken"));
   }
   for (const link of doc.querySelectorAll('a[href^="/"]')) {
