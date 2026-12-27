@@ -12,7 +12,7 @@ import s from "../../home.module.css";
 
 export const metadata = pageMetadata(
   "Onderhoudsboekje, kenteken en passende onderdelen | 2Shocks",
-  "Vul je Nederlandse kenteken in voor exact passende olie, filters, remblokken, kettingsets en banden. Houd een digitaal onderhoudsboekje bij met officiële Nederlandse voertuigdata. Start gratis op Android.",
+  "Vul je Nederlandse kenteken in, bekijk onderdelensuggesties en houd je onderhoud bij met beschikbare Nederlandse voertuigdata. Start gratis met één motor.",
   "/nl",
   true,
   "nl_NL",

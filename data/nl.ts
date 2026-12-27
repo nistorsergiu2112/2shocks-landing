@@ -5,7 +5,7 @@ export const nlPlate = "18-MX-RB";
 export const nlLanding = {
   launchPrimary: "Android en iPhone",
   launchSecondary: "Voor Nederlandse motorrijders",
-  lede: "Vul je kenteken in, bijvoorbeeld 18-MX-RB. In twee tikken zie je exact passende onderdelen: olie, filters, remblokken, kettingsets en banden. Het digitale onderhoudsboekje bewijst de historie van je motor bij verkoop via Marktplaats of Motoroccasion.",
+  lede: "Vul je kenteken in, bijvoorbeeld 18-MX-RB, en bevestig je motor. Bekijk onderdelensuggesties en houd je eigen onderhoudsgegevens en plannen bij elkaar.",
   explore: "Bekijk de app",
   freeNote: "Gratis voor één actieve motor",
   comparePlans: "Vergelijk Free & Plus",
@@ -40,7 +40,7 @@ export const nlLanding = {
   mobileFeaturesLabel: "Functies van de rijdersapp",
   mobileFeatures: [
     ["Het dossier van je motor", "Begin met je kenteken en bevestig model, uitvoering en bouwjaar waar nodig. Bekijk officiële Nederlandse voertuigdata, waaronder openstaande terugroepacties, geluid, emissie, vermogen, WAM-verzekeringsstatus en importstatus. Eigen onderhoud, reparatienotities en kilometers blijven privé in je account."],
-    ["Onderdelen & onderhoudsplannen", "Bewaar gepland werk, bruikbare onderdelen en olieadvies. Exact passende olie, filters, remblokken, kettingsets en banden blijven het uitgangspunt; controleer de pasvorm vóór aankoop of montage. Beschikbare winkelprijzen zijn exclusief arbeidsloon en andere kosten."],
+    ["Onderdelen & onderhoudsplannen", "Bewaar gepland werk, onderdelensuggesties en olieadvies. Controleer de exacte pasvorm vóór aankoop of montage. Beschikbare winkelprijzen zijn exclusief arbeidsloon en andere kosten."],
     ["Garageformulieren & meldingen", "Deel geselecteerde onderhoudsinformatie met een garageformulier. Zoek garages in de buurt en verstuur de aanvraag zelf vanuit je e-mailapp. De garage bevestigt werk en prijs rechtstreeks; een aanvraag is geen boeking."],
   ],
   demoNote: "Illustratieve iOS-ontwikkelcaptures met demogegevens · Free-voorbeelden zonder advertenties",
@@ -143,7 +143,7 @@ export const nlLanding = {
   closingTitle: "Jouw motor.",
   closingTitleMuted: "Een frisse start.",
   closingBody: "Begin vandaag het onderhoudsboekje van je motor.",
-  closingBodyMuted: "Gemaakt voor Nederlandse kentekens, exact passende onderdelen en een controleerbare onderhoudshistorie.",
+  closingBodyMuted: "Gemaakt voor Nederlandse kentekens, onderdelensuggesties en je eigen onderhoudshistorie.",
   launchHelp: "Een account en internetverbinding zijn verplicht. Dekking verschilt per motor. De app-interface is momenteel in het Engels.",
   launchFallback: "Of mail",
   privacyPolicy: "Privacybeleid",

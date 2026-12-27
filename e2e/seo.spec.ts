@@ -26,7 +26,7 @@ test("all guides have accessible tables, matching editorial dates and direct dow
         await expect.poll(() => region.evaluate(el => el.scrollLeft)).toBeGreaterThan(0);
       }
     }
-    await expect(page.locator('main a[data-store-location="guide"]')).toHaveAttribute("href", "https://play.google.com/store/apps/details?id=com.twoshocks.app");
+    await expect(page.locator('main a[data-store-location="guide"]').filter({ has: page.getByRole("img", { name: "Get it on Google Play" }) })).toHaveAttribute("href", "https://play.google.com/store/apps/details?id=com.twoshocks.app");
     await expect(page.locator("main").getByRole("link", { name: "Download on the App Store" })).toHaveAttribute("href", "https://apps.apple.com/app/2shocks-motorbike-maintenance/id6823775741");
     const result = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
     expect(result.violations).toEqual([]);
@@ -61,7 +61,7 @@ test("store clicks report only page and location and still navigate directly", a
   for (const [path, location] of [["/", "hero"], ["/guides/motorcycle-service-plan", "guide"]]) {
     await page.goto(`${path}?email=do-not-track#private`);
     await expect.poll(() => page.evaluate(() => (window as unknown as { analyticsReady: boolean }).analyticsReady)).toBe(true);
-    await page.locator(`main a[data-store-location="${location}"]`).click();
+    await page.locator(`main a[data-store-location="${location}"]`).filter({ has: page.getByRole("img", { name: "Get it on Google Play" }) }).click();
     await expect(page).toHaveURL("https://play.google.com/store/apps/details?id=com.twoshocks.app");
   }
   await expect.poll(() => events.length).toBe(2);
@@ -73,7 +73,7 @@ test("store clicks report only page and location and still navigate directly", a
   await page.getByRole("button", { name: "Turn off website statistics", exact: true }).click();
   await expect(page.getByRole("status")).toContainText("off in this browser");
   await page.goto("/");
-  await page.locator('a[data-store-location="hero"]').click();
+  await page.locator('a[data-store-location="hero"]').filter({ has: page.getByRole("img", { name: "Get it on Google Play" }) }).click();
   await expect(page).toHaveURL("https://play.google.com/store/apps/details?id=com.twoshocks.app");
   expect(events).toHaveLength(2);
 });

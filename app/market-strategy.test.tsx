@@ -106,7 +106,7 @@ describe("hero availability and copy guardrails", () => {
     expect(screen.getByText("Voor Nederlandse motorrijders")).toBeInTheDocument();
     const nlCue = screen.getByText("Nu in 🇳🇱 Nederland & 🇬🇧 VK");
     expect(nlCue.closest("a")).toBeNull();
-    expect(screen.getByText(/twee tikken|twee taps/i)).toBeInTheDocument();
+    expect(screen.getByText(/bekijk onderdelensuggesties en houd je eigen onderhoudsgegevens/i)).toBeInTheDocument();
     expect(screen.getAllByText(/Marktplaats/).length).toBeGreaterThan(0);
   });
 

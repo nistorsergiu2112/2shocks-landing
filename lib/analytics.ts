@@ -23,16 +23,4 @@ export function trackMarketEvent(name: string, data: Record<string, string>) {
   } catch {
     // Store and market links must still work if analytics is blocked.
   }
-  const scope = window as unknown as {
-    va?: (type: string, value: unknown) => void;
-    gtag?: (...args: unknown[]) => void;
-    dataLayer?: unknown[];
-  };
-  try {
-    scope.va?.("event", { name, data });
-    scope.gtag?.("event", name, data);
-    scope.dataLayer?.push({ event: name, ...data });
-  } catch {
-    // Optional analytics bridges must never block navigation.
-  }
 }
