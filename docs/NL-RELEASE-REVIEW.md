@@ -77,10 +77,9 @@ the backend boundary correction is deployed.
   authenticated garage search. Mobile PR #5 was merged as `a931b4a`.
 - The mobile typecheck, lint and 159 tests pass; the backend boundary suite
   passes 42 tests and the backend build includes the revised boundary. The
-  website's 31 unit tests, build, SEO checks and affected browser regressions
-  pass. Its earlier browser run had 69 passes, three skips and six failures;
-  all six failing scenarios passed after correcting badge selectors and an
-  actual duplicate analytics event.
+  website's 31 unit tests, build and SEO checks pass. After correcting badge
+  selectors and a duplicate analytics event, the complete website browser
+  suite passed: 75 passed, three skipped across desktop and mobile layouts.
 
 ## Open before Netherlands launch
 
