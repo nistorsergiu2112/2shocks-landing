@@ -103,13 +103,14 @@ the backend boundary correction is deployed.
 
 ## Open before Netherlands launch
 
-1. The owner confirmed that the company has no EU office and no EU
-   representative. Obtain qualified advice on Article 27 and appoint a
-   representative if required before targeting Dutch users; obtain the
-   representative's public identity and contact details for the privacy
-   notice. Regular app account processing appears unlikely to qualify for
-   the narrow occasional-processing exception. The EDPB guidance explains
-   that exception and the information to provide to data subjects:
+1. On 28 December 2026 the co-founder confirmed ongoing development and
+   operation of 2Shocks from Romania, where the co-founder normally lives.
+   No paid appointment is planned. Assess the stable Romanian activity and
+   its relationship to each processing operation under Article 3(1). Record
+   the evidence and obtain a qualified review before relying on this basis.
+   For activities covered only by Article 3(2), assess Article 27 separately.
+   If a mandate is required, arrange it in writing and publish the appointed
+   contact before commencing the affected processing. See EDPB pp. 5–7:
    https://www.edpb.europa.eu/system/files/documents/files/file1/edpb_guidelines_3_2018_territorial_scope_after_public_consultation_en_1.pdf
 2. Obtain qualified review of the Dutch consumer and privacy notices and the
    actual store checkout/receipt, including cancellation, withdrawal and
