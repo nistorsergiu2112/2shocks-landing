@@ -1,9 +1,6 @@
 # Netherlands release review
 
-This is a release working record, not legal approval. The Dutch website branch
-is a pre-launch preview without Dutch downloads or a confirmed Plus price.
-Restore download links and update the status only after verifying both stores. The mobile and backend changes are merged;
-the backend boundary correction is deployed.
+Release record for 28 December 2026. Dutch availability was requested in both stores. Google Play Plus costs €4.79 monthly. Apple changes from €4.99 to €4.79 on 30 December 2026. The backend boundary correction is deployed. Legal assessment and physical device checks remain open.
 
 ## Follow-up after the store submissions
 

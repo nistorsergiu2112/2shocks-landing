@@ -54,11 +54,11 @@ describe("country switcher pill", () => {
     const { rerender } = render(<Footer />);
     expect(screen.getByRole("link", { name: /United Kingdom/ })).toHaveAttribute("href", "/");
     expect(screen.getByRole("link", { name: /Nederland/ })).toHaveAttribute("href", "/nl");
-    expect(screen.getByText("Available in the UK. Dutch launch in preparation.")).toBeInTheDocument();
+    expect(screen.getByText("UK and Netherlands · See your store for availability.")).toBeInTheDocument();
 
     navigation.pathname = "/nl";
     rerender(<Footer />);
-    expect(screen.getByText("Beschikbaar in het VK. De Nederlandse lancering is in voorbereiding.")).toBeInTheDocument();
+    expect(screen.getByText("Nederland en het VK · Bekijk de beschikbaarheid in je store.")).toBeInTheDocument();
   });
 });
 
@@ -97,14 +97,14 @@ describe("hero availability and copy guardrails", () => {
     navigation.pathname = "/";
     const uk = render(<Home />);
     expect(screen.getByText("Built for UK motorbike riders")).toBeInTheDocument();
-    const ukCue = screen.getByText("Live in the UK · Dutch launch in preparation");
+    const ukCue = screen.getByText("UK & Netherlands · Check your store for availability");
     expect(ukCue.closest("a")).toBeNull();
     uk.unmount();
 
     navigation.pathname = "/nl";
     render(<NlHome />);
     expect(screen.getByText("Voor Nederlandse motorrijders")).toBeInTheDocument();
-    const nlCue = screen.getByText("Nog niet te downloaden in Nederland");
+    const nlCue = screen.getByText("De beschikbaarheid kan per store verschillen.");
     expect(nlCue.closest("a")).toBeNull();
     expect(screen.getByText(/bekijk onderdelensuggesties en houd je eigen onderhoudsgegevens/i)).toBeInTheDocument();
     expect(screen.getAllByText(/Marktplaats/).length).toBeGreaterThan(0);
@@ -119,12 +119,13 @@ describe("hero availability and copy guardrails", () => {
     expect(container.textContent).not.toMatch(/\bRDW\b/i);
   });
 
-  it("withholds unconfirmed Dutch pricing and downloads", () => {
+  it("shows Dutch store prices and downloads", () => {
     navigation.pathname = "/nl";
     render(<NlHome />);
     expect(screen.getByText(/€0/)).toBeInTheDocument();
-    expect(screen.queryByText(/€4,79/)).not.toBeInTheDocument();
-    expect(document.querySelector("[data-store-location]")).toBeNull();
+    expect(screen.getByText("€4,79 per maand")).toBeInTheDocument();
+    expect(screen.getByText("€4,99 per maand")).toBeInTheDocument();
+    expect(document.querySelectorAll("[data-store-location]")).toHaveLength(8);
     expect(screen.queryByText(/€4\.79/)).not.toBeInTheDocument();
     expect(screen.queryByText(/£3\.99/)).not.toBeInTheDocument();
   });

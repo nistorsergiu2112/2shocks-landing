@@ -1,3 +1,4 @@
+import { StoreBadges } from "@/components/StoreBadges";
 import { HeroScreens } from "@/components/HeroScreens";
 import Link from "next/link";
 import { nlHomeSchema, pageMetadata } from "@/lib/seo";
@@ -11,7 +12,7 @@ import s from "../../home.module.css";
 
 export const metadata = pageMetadata(
   "Onderhoudsboekje, kenteken en passende onderdelen | 2Shocks",
-  "Vul je Nederlandse kenteken in, bekijk onderdelensuggesties en houd je onderhoud bij met beschikbare Nederlandse voertuigdata. De Nederlandse versie is in voorbereiding.",
+  "Vul je Nederlandse kenteken in, bekijk onderdelensuggesties en houd je onderhoud bij met beschikbare Nederlandse voertuigdata. Voor Android en iPhone.",
   "/nl",
   true,
   "nl_NL",
@@ -26,8 +27,8 @@ export default function DutchHome() {
       <p className={s.launch}><strong><i aria-hidden="true" />{nlLanding.launchPrimary}</strong><span>{nlLanding.launchSecondary}</span></p>
       <h1>Het onderhoudsboekje <br />van je motor, <br /><span>op je telefoon.</span></h1>
       <p className={s.lede}>{nlLanding.lede}</p>
-      <div className={s.heroActions}><a className={s.secondaryLink} href="#features">{nlLanding.explore} <span aria-hidden="true">↓</span></a></div>
-      <p className={s.marketAvailability}>Nog niet te downloaden in Nederland</p>
+      <div className={s.heroActions}><StoreBadges locale="nl" location="hero" /><a className={s.secondaryLink} href="#features">{nlLanding.explore} <span aria-hidden="true">↓</span></a></div>
+      <p className={s.marketAvailability}>De beschikbaarheid kan per store verschillen.</p>
       <p className={s.heroNote}><strong>{nlLanding.freeNote}</strong><span><a href="#plans">{nlLanding.comparePlans}</a></span></p>
       </div>
       <HeroScreens phones={nlHeroPhones} locale="nl" />
@@ -108,8 +109,11 @@ export default function DutchHome() {
       <h2>{nlLanding.plansTitle}<br /><span>{nlLanding.plansTitleMuted}</span></h2>
       <p className={s.description}>{nlLanding.plansDescription} <Link href="/app-privacy">{nlLanding.privacyLink}</Link></p>
       <div className={s.planOptions}>
-        <article className={s.freePlan}><p className={s.kicker}>{nlLanding.freePlanKicker}</p><h3>{nlLanding.freePlanTitle}</h3><p className={s.price}>€0 <span>{nlLanding.freePlanPriceSuffix}</span></p><ul className={s.mobilePlanBenefits}>{nlLanding.freePlanMobile.map(item => <li key={item}>{item}</li>)}</ul><ul className={s.desktopDetail}>{nlLanding.freePlanDesktop.map(item => <li key={item}>{item}</li>)}</ul></article>
-        <article className={s.plusPlan}><p className={s.kicker}>{nlLanding.plusPlanKicker}</p><h3>{nlLanding.plusPlanTitle}</h3><p className={s.price}>Maandelijks</p><ul>{nlLanding.plusPlanItems.map(item => <li key={item}>{item}</li>)}</ul><p className={s.planNote}>{nlLanding.plusPlanNote} <Link href="/app-terms#subscriptions">{nlLanding.subscriptionLink}</Link>.</p></article>
+        <article className={s.freePlan}><p className={s.kicker}>{nlLanding.freePlanKicker}</p><h3>{nlLanding.freePlanTitle}</h3><p className={s.price}>€0 <span>{nlLanding.freePlanPriceSuffix}</span></p><ul className={s.mobilePlanBenefits}>{nlLanding.freePlanMobile.map(item => <li key={item}>{item}</li>)}</ul><ul className={s.desktopDetail}>{nlLanding.freePlanDesktop.map(item => <li key={item}>{item}</li>)}</ul><StoreBadges locale="nl" location="free-plan" /></article>
+        <article className={s.plusPlan}><p className={s.kicker}>{nlLanding.plusPlanKicker}</p><h3>{nlLanding.plusPlanTitle}</h3><div className={s.storePrices}>
+          <p>Google Play <strong>€4,79 per maand</strong></p>
+          <p>App Store <strong>€4,99 per maand</strong> t/m 29 december 2026<br />Vanaf 30 december 2026 betaal je €4,79 per maand.</p>
+        </div><ul>{nlLanding.plusPlanItems.map(item => <li key={item}>{item}</li>)}</ul><StoreBadges locale="nl" location="plus-plan" /><p className={s.planNote}>{nlLanding.plusPlanNote} <Link href="/app-terms#subscriptions">{nlLanding.subscriptionLink}</Link>.</p></article>
       </div>
     </section>
 
@@ -119,7 +123,7 @@ export default function DutchHome() {
     </section>
 
     <section className={s.closing} id="launch">
-      <div className={s.closingSymbol}><BoltMark compact={false} /></div><p className={s.kicker}>{nlLanding.closingKicker}</p><h2>{nlLanding.closingTitle}<br />{nlLanding.closingTitleMuted}</h2><p>{nlLanding.closingBody}<br />{nlLanding.closingBodyMuted}</p>
+      <div className={s.closingSymbol}><BoltMark compact={false} /></div><p className={s.kicker}>{nlLanding.closingKicker}</p><h2>{nlLanding.closingTitle}<br />{nlLanding.closingTitleMuted}</h2><p>{nlLanding.closingBody}<br />{nlLanding.closingBodyMuted}</p><StoreBadges locale="nl" location="closing" />
 
       <p className={s.launchHelp}>De zoekgrens voor garages is gebaseerd op CBS Gebiedsindelingen 2025 van CBS en Kadaster. 2Shocks heeft de gebieden samengevoegd, de kustgrens verruimd en de kaart vereenvoudigd en afgerond. <a href="https://creativecommons.org/licenses/by/4.0/deed.nl">CC BY 4.0</a> · <Link href="/support#nl-map">Bron en bewerkingen</Link></p>
       <p className={s.launchHelp}>2 SHOCKS LTD is geregistreerd in het Verenigd Koninkrijk. Ons team werkt vanuit het Verenigd Koninkrijk en Roemenië. We hebben geen aparte EU-vertegenwoordiger voor gegevensbescherming aangesteld. Mail voor privacyvragen naar <a href={`mailto:${contact.email}`}>{contact.email}</a>.</p>

@@ -16,7 +16,7 @@ export function pageMetadata(title: string, description: string, path: string, a
     width: 1200,
     height: 630,
     alt: nl
-      ? "2Shocks is het onderhoudsboekje van je motor, op je telefoon. De Nederlandse lancering is in voorbereiding. Gemaakt voor Nederlandse motorrijders."
+      ? "2Shocks is het onderhoudsboekje van je motor, op je telefoon. Voor Android en iPhone. Gemaakt voor Nederlandse motorrijders."
       : "2Shocks is your motorbike’s service book, on your phone. On Google Play and on the App Store for iPhone. Built for UK riders.",
   }];
   const languages = path === "/" || path === "/nl" ? marketLanguages : undefined;
@@ -44,6 +44,6 @@ export const nlHomeSchema = {
     { "@type": "Organization", "@id": `${siteUrl}/#organization`, name: "2Shocks", legalName: legalEntity.name, url: `${siteUrl}/`, logo: `${siteUrl}/brand/2shocks-symbol-512.png`, email: contact.email },
     { "@type": "WebSite", "@id": `${siteUrl}/#website`, name: "2Shocks", alternateName: ["2shocks.com", "2 Shocks"], url: `${siteUrl}/`, inLanguage: ["en-GB", "nl-NL"], publisher: { "@id": `${siteUrl}/#organization` } },
     { "@type": "WebPage", "@id": `${siteUrl}/nl#webpage`, url: `${siteUrl}/nl`, name: "Onderhoudsboekje, kenteken en passende onderdelen | 2Shocks", isPartOf: { "@id": `${siteUrl}/#website` }, about: { "@id": `${siteUrl}/#app` }, inLanguage: "nl-NL" },
-    { "@type": "MobileApplication", "@id": `${siteUrl}/#app`, name: "2Shocks", operatingSystem: "Android, iOS", applicationCategory: "UtilitiesApplication", url: `${siteUrl}/nl`, inLanguage: "en", description: "Het digitale onderhoudsboekje van je motor, op je telefoon. Bekijk onderdelensuggesties en beschikbare Nederlandse voertuigdata en houd je eigen onderhoud bij. De Nederlandse lancering is in voorbereiding.", publisher: { "@id": `${siteUrl}/#organization` } },
+    { "@type": "MobileApplication", "@id": `${siteUrl}/#app`, name: "2Shocks", operatingSystem: "Android, iOS", downloadUrl: [googlePlayUrl, appStoreUrl], installUrl: [googlePlayUrl, appStoreUrl], applicationCategory: "UtilitiesApplication", url: `${siteUrl}/nl`, inLanguage: "en", description: "Het digitale onderhoudsboekje van je motor, op je telefoon. Bekijk onderdelensuggesties en beschikbare Nederlandse voertuigdata en houd je eigen onderhoud bij. Voor Android en iPhone.", publisher: { "@id": `${siteUrl}/#organization` } },
   ],
 };

@@ -3,7 +3,7 @@ import type { Feature } from "@/data/site";
 export const nlPlate = "00-XX-XX";
 
 export const nlLanding = {
-  launchPrimary: "In voorbereiding",
+  launchPrimary: "Android en iPhone",
   launchSecondary: "Voor Nederlandse motorrijders",
   lede: "Vul je eigen kenteken in en bevestig je motor. Bekijk onderdelensuggesties en houd je eigen onderhoudsgegevens en plannen bij elkaar.",
   explore: "Bekijk de app",
@@ -92,7 +92,7 @@ export const nlLanding = {
   plansKicker: "Begin met één motor",
   plansTitle: "Een bruikbaar dossier.",
   plansTitleMuted: "Gratis voor één motor.",
-  plansDescription: "Na de lancering kun je gratis starten met een account. Automatische motormeldingen zijn inbegrepen. In aanmerking komende volwassen Free-rijders kunnen banners zien, afhankelijk van Google UMP-privacykeuzes en beschikbaarheid; weigeren van toestemming kan nog beperkte advertenties toestaan.",
+  plansDescription: "Start gratis met een account. Automatische motormeldingen zijn inbegrepen. In aanmerking komende volwassen Free-rijders kunnen banners zien, afhankelijk van Google UMP-privacykeuzes en beschikbaarheid; weigeren van toestemming kan nog beperkte advertenties toestaan.",
   privacyLink: "Lees over je keuzes.",
   freePlanKicker: "2Shocks Free",
   freePlanTitle: "Eén motor. Jouw onderhoudstools.",
@@ -119,7 +119,7 @@ export const nlLanding = {
   plusPlanTitle: "Al je motors. Bij elkaar.",
   plusPlanPriceSuffix: "/ maand",
   plusPlanItems: ["Alle Free-functies", "Tot 20 actieve motors", "Eigen herinneringen", "Een advertentievrije ervaring"],
-  plusPlanNote: "De Nederlandse prijs volgt bij de lancering. Het abonnement wordt automatisch verlengd totdat je het opzegt via de App Store of Google Play.",
+  plusPlanNote: "De prijs in je store geldt bij aankoop. Het abonnement wordt automatisch verlengd totdat je het opzegt via de App Store of Google Play.",
   subscriptionLink: "Lees de abonnementsinformatie",
   faqKicker: "Voordat je begint",
   faqTitle: "Een paar nuttige",
@@ -128,7 +128,7 @@ export const nlLanding = {
   questions: [
     ["Is 2Shocks gratis?", "Ja. Start gratis met één actieve motor, onderhoudshistorie, officiële Nederlandse voertuigdata, kilometers, onderhoudsplannen, garageformulieren en automatische motormeldingen. Verwijder je actieve motor en voeg een andere toe zonder te upgraden. Plus geeft tot 20 actieve motors, eigen herinneringen en een advertentievrije ervaring."],
     ["Heb ik een account nodig?", "Ja. Een account en internetverbinding zijn verplicht. Free bewaart één actieve motor tegelijk. Je kunt die verwijderen en een ander kenteken opslaan zonder te upgraden. Het omvat kentekenlookup, motorgegevens, voertuigrecord, onderdelenmatching, onderhoudsplannen, onderhoudshistorie, garageformulieren, automatische meldingen en het klaarzetten van een e-mailaanvraag. Plus geeft tot 20 actieve motors, eigen herinneringen en een advertentievrije ervaring."],
-    ["Waar kan ik de app downloaden?", "De app is nu alleen in het Verenigd Koninkrijk beschikbaar. Zodra je 2Shocks in Nederland kunt downloaden, vind je hier de links naar de App Store en Google Play."],
+    ["Waar kan ik de app downloaden?", "Volg de link naar de App Store voor iPhone of Google Play voor Android. Je store laat zien of je de app al kunt downloaden."],
     ["In welke taal is de app?", "De app-interface is momenteel in het Engels. Nederlandse kentekens, kilometers, euro-prijzen en officiële Nederlandse voertuigdata worden wel ondersteund."],
     ["Voor wie is 2Shocks?", "Voor Nederlandse motoreigenaren die hun motor willen bijhouden en onderhoud willen voorbereiden. Of je nu net een occasion hebt gekocht via Marktplaats of Motoroccasion, of je motor al jaren hebt: begin met het kenteken en bevestig de gegevens die we vinden. Dekking en beschikbare informatie verschillen per motor."],
     ["Toont de app advertenties?", "Advertenties staan aan in de huidige productieconfiguratie, afhankelijk van geschiktheid en beschikbaarheid van de aanbieder. In aanmerking komende volwassen Free-rijders kunnen Google AdMob-banners zien op Home, Garage, Onderdelen en Service. Plus, rijders onder de 18 en rijders met onbekende leeftijd krijgen geen advertenties. Toestemming weigeren houdt de app beschikbaar, maar kan nog beperkte advertenties toestaan via Google UMP-privacysignalen. Advertentiekeuzes en aparte optionele meetinstellingen staan onder Profiel → Privacy."],
@@ -142,7 +142,7 @@ export const nlLanding = {
   closingKicker: "2Shocks voor Nederland",
   closingTitle: "Jouw motor.",
   closingTitleMuted: "Een frisse start.",
-  closingBody: "We bereiden de lancering voor Android en iPhone voor.",
+  closingBody: "Download 2Shocks voor Android of iPhone.",
   closingBodyMuted: "Gemaakt voor Nederlandse kentekens, onderdelensuggesties en je eigen onderhoudshistorie.",
   launchHelp: "Een account en internetverbinding zijn verplicht. Dekking verschilt per motor. De app-interface is momenteel in het Engels.",
   launchFallback: "Vragen? Mail",

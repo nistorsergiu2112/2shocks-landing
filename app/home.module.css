@@ -328,3 +328,7 @@
  .guideLinks h3 a { display: block; text-decoration: underline; text-underline-offset: 4px; }
  .guideLinks p, .guideLinks .inlineLink { display: none; }
 }
+
+.storePrices { display: grid; gap: .75rem; margin-block: 1.25rem; }
+.storePrices p { margin: 0; line-height: 1.55; }
+.storePrices strong { display: block; font-size: 1.4rem; }
