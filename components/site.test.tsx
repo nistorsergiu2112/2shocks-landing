@@ -9,10 +9,11 @@ import { contact, features } from "@/data/site";
 afterEach(cleanup);
 
 describe("static site contracts", () => {
-  it("links directly to Google Play and the UK App Store", () => {
+  it("links directly to Google Play and the App Store", () => {
     render(<StoreBadges />);
-    expect(screen.getByRole("link", { name: "Download on the App Store UK only" })).toHaveAttribute("href", "https://apps.apple.com/gb/app/2shocks-motorbike-maintenance/id6823775741");
+    expect(screen.getByRole("link", { name: "Download on the App Store" })).toHaveAttribute("href", "https://apps.apple.com/app/2shocks-motorbike-maintenance/id6823775741");
     expect(screen.getByRole("link", { name: "Get it on Google Play" })).toHaveAttribute("href", "https://play.google.com/store/apps/details?id=com.twoshocks.app");
+    expect(screen.queryByText("UK only")).not.toBeInTheDocument();
   });
 
   it("renders contact, legal and live social links", () => {

@@ -15,9 +15,9 @@ export function BoltMark({
   );
 }
 
-export function Brand() {
+export function Brand({ href = "/" }: { href?: string }) {
   return (
-    <Link href="/" className="brand" aria-label="2Shocks home">
+    <Link href={href} className="brand" aria-label="2Shocks home">
       <BoltMark />
       <span>2shocks</span>
     </Link>

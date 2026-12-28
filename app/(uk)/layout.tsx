@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import { WebsiteAnalytics } from "@/components/WebsiteAnalytics";
 import "@fontsource-variable/space-grotesk";
 import "@fontsource-variable/inter";
-import "./globals.css";
+import "../globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { SkipLink } from "@/components/SkipLink";
+import { LanguageBanner } from "@/components/LanguageBanner";
 import { siteUrl } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -23,7 +25,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en-GB">
       <body>
-        <a className="skip-link" href="#main-content">Skip to content</a>
+        <SkipLink />
+        <LanguageBanner />
         <Header />
         {children}
         <Footer />
