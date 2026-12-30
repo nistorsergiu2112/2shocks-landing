@@ -43,7 +43,7 @@ describe("Dutch /nl landing", () => {
       </>,
     );
 
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/onderhoudsboekje/i);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/digitaal logboek/i);
     expect(screen.getAllByText(/kenteken/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText("00-XX-XX").length).toBeGreaterThan(0);
     expect(document.querySelector("[data-plate='nl']")).toHaveTextContent("00-XX-XX");
@@ -58,7 +58,7 @@ describe("Dutch /nl landing", () => {
     expect(screen.getAllByText(/Stationair geluidsniveau/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/Euro-emissieklasse/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/Vermogen \(kW\)/i).length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/WAM-verzekeringsstatus/i).length).toBeGreaterThan(0);
+    expect(screen.queryByText(/WAM-verzekeringsstatus/i)).not.toBeInTheDocument();
     expect(screen.getAllByText(/importstatus/i).length).toBeGreaterThan(0);
 
     const ukSwitch = screen.getAllByRole("link", { name: /UK/ }).find(link => link.getAttribute("href") === "/");
@@ -98,8 +98,8 @@ describe("UK landing market switcher", () => {
       </>,
     );
 
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Your motorbike’s service book,");
-    expect(screen.getByText("2Shocks is a motorbike maintenance app for UK riders.", { exact: false })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("MOT test reminders.");
+    expect(screen.getByText("Get MOT test reminders and check available DVSA MOT test history", { exact: false })).toBeInTheDocument();
     expect(screen.getByText("AB12 XYZ")).toBeInTheDocument();
 
     const nlSwitch = screen.getAllByRole("link", { name: /NL/ }).find(link => link.getAttribute("href") === "/nl");

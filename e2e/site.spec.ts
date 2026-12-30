@@ -23,7 +23,7 @@ test("loopback preview loads interactive scripts and responds to controls", asyn
 
 test("home links to Android and iPhone downloads", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Your motorbike’s service book,");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("MOT test reminders.");
   for (const section of [page.locator("main section").first(), page.locator("#launch"), page.locator("footer")]) {
     const appStore = section.getByRole("link", { name: "Download on the App Store" });
     await expect(appStore).toBeVisible();
@@ -170,10 +170,10 @@ test("mobile features stay compact and the complete hero phone stays in view", a
 
 test("rider guides are linked, readable and accessible", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("link", { name: "How to check a motorcycle’s MOT history", exact: true }).click();
+  await page.getByRole("link", { name: "How to check a motorcycle’s MOT test history", exact: true }).click();
   await expect(page).toHaveURL(/\/guides\/motorcycle-mot-history$/);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("How to check a motorcycle’s MOT history");
-  await expect(page.getByRole("link", { name: "Check MOT history on GOV.UK" })).toHaveAttribute("href", "https://www.gov.uk/check-mot-history");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("How to check a motorcycle’s MOT test history");
+  await expect(page.getByRole("link", { name: "Check MOT test history on GOV.UK" })).toHaveAttribute("href", "https://www.gov.uk/check-mot-history");
   for (const path of ["/guides", "/guides/motorcycle-mot-history", "/guides/motorcycle-service-history"]) {
     await page.goto(path);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

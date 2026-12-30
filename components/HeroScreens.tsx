@@ -9,7 +9,7 @@ import s from "@/app/home.module.css";
 const ukPhones = [
   { screen: "01-service-history-capture", position: "history", label: "service history", alt: "Illustrative iPhone preview of private service history, mileage and maintenance notes" },
   { screen: "03-service-plan-capture", position: "plan", label: "motorcycle and service plan", alt: "Illustrative iPhone preview of a motorcycle record and next service plan" },
-  { screen: "02-mot-history-capture", position: "mot", label: "MOT history", alt: "Illustrative iPhone preview of available MOT results and advisories" },
+  { screen: "02-mot-history-capture", position: "mot", label: "MOT test history", alt: "Illustrative iPhone preview of available MOT test results and advisories" },
 ];
 
 type HeroPhone = { screen: string; position: string; label: string; alt: string; src?: string; webp?: string };

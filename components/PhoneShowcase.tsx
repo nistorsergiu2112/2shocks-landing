@@ -6,7 +6,7 @@ import s from "@/app/home.module.css";
 const ukLabels = ["Motorcycle passport", "Service history", "Your collection"];
 const ukCompactLabels = ["Passport", "History", "Collection"];
 export function PhoneShowcase({ features = ukFeatures, labels = ukLabels, compactLabels = ukCompactLabels, tabListLabel = "Explore the app", previewLabel = "View full-size preview", locale = "en" }: { features?: Feature[]; labels?: string[]; compactLabels?: string[]; tabListLabel?: string; previewLabel?: string; locale?: "en" | "nl" }) {
-  const tierNote: ReactNode = locale === "nl" ? <>Free bevat één actieve motor.<br />Tot 20 met 2Shocks Plus.</> : <>Free includes one active motorcycle.<br />Up to 20 with 2Shocks Plus.</>;
+  const tierNote: ReactNode = locale === "nl" ? <>De standaardversie bevat één actieve motor.<br />Tot 20 met 2Shocks Plus.</> : <>The standard version includes one active motorcycle.<br />Up to 20 with 2Shocks Plus.</>;
   const [active, setActive] = useState(0);
   const [keyboard, setKeyboard] = useState(false);
   const tour = useRef<HTMLDivElement>(null);

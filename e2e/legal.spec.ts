@@ -47,7 +47,7 @@ test("website notices link to canonical app policies and public help", async ({ 
   }
   await page.goto("/app-terms");
   await expect(page.locator("main")).toContainText("up to 20 active motorcycles");
-  await expect(page.locator("main")).toContainText("Automatic bike alerts remain included in Free");
+  await expect(page.locator("main")).toContainText("Automatic bike alerts remain included in the standard version");
   await page.goto("/app-privacy");
   await expect(page.locator("main")).toContainText("recipient email addresses");
   await expect(page.locator("main")).toContainText("Amsterdam");

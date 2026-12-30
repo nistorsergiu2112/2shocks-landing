@@ -54,11 +54,11 @@ describe("country switcher pill", () => {
     const { rerender } = render(<Footer />);
     expect(screen.getByRole("link", { name: /United Kingdom/ })).toHaveAttribute("href", "/");
     expect(screen.getByRole("link", { name: /Nederland/ })).toHaveAttribute("href", "/nl");
-    expect(screen.getByText("UK and Netherlands · See your store for availability.")).toBeInTheDocument();
+    expect(screen.getByText("Available in the UK and the Netherlands.")).toBeInTheDocument();
 
     navigation.pathname = "/nl";
     rerender(<Footer />);
-    expect(screen.getByText("Nederland en het VK · Bekijk de beschikbaarheid in je store.")).toBeInTheDocument();
+    expect(screen.getByText("Beschikbaar in Nederland en het Verenigd Koninkrijk.")).toBeInTheDocument();
   });
 });
 
@@ -96,17 +96,17 @@ describe("hero availability and copy guardrails", () => {
   it("keeps local hero callouts and a non-clickable cross-market cue", () => {
     navigation.pathname = "/";
     const uk = render(<Home />);
-    expect(screen.getByText("Built for UK motorbike riders")).toBeInTheDocument();
-    const ukCue = screen.getByText("UK & Netherlands · Check your store for availability");
+    expect(screen.getByText("UK motorcycle maintenance")).toBeInTheDocument();
+    const ukCue = screen.getByText("Available in the UK and the Netherlands");
     expect(ukCue.closest("a")).toBeNull();
     uk.unmount();
 
     navigation.pathname = "/nl";
     render(<NlHome />);
     expect(screen.getByText("Voor Nederlandse motorrijders")).toBeInTheDocument();
-    const nlCue = screen.getByText("De beschikbaarheid kan per store verschillen.");
+    const nlCue = screen.getByText("Beschikbaar in Nederland en het Verenigd Koninkrijk.");
     expect(nlCue.closest("a")).toBeNull();
-    expect(screen.getByText(/bekijk onderdelensuggesties en houd je eigen onderhoudsgegevens/i)).toBeInTheDocument();
+    expect(screen.getByText(/zoek onderdelen die precies bij je motor passen/i)).toBeInTheDocument();
     expect(screen.getAllByText(/Marktplaats/).length).toBeGreaterThan(0);
   });
 
@@ -123,8 +123,7 @@ describe("hero availability and copy guardrails", () => {
     navigation.pathname = "/nl";
     render(<NlHome />);
     expect(screen.getByText(/€0/)).toBeInTheDocument();
-    expect(screen.getByText("€4,79 per maand")).toBeInTheDocument();
-    expect(screen.getByText("€4,99 per maand")).toBeInTheDocument();
+    expect(screen.getAllByText("€4,79 per maand")).toHaveLength(2);
     expect(document.querySelectorAll("[data-store-location]")).toHaveLength(8);
     expect(screen.queryByText(/€4\.79/)).not.toBeInTheDocument();
     expect(screen.queryByText(/£3\.99/)).not.toBeInTheDocument();

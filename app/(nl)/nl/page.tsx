@@ -11,8 +11,8 @@ import { nlFeatures, nlHeroPhones, nlLanding, nlPlate } from "@/data/nl";
 import s from "../../home.module.css";
 
 export const metadata = pageMetadata(
-  "Onderhoudsboekje, kenteken en passende onderdelen | 2Shocks",
-  "Vul je Nederlandse kenteken in, bekijk onderdelensuggesties en houd je onderhoud bij met beschikbare Nederlandse voertuigdata. Voor Android en iPhone.",
+  "Motoronderdelen op kenteken en onderhoudsboekje | 2Shocks",
+  "Vind passende motoronderdelen op kenteken en houd je onderhoud digitaal bij. Download 2Shocks in Nederland en het Verenigd Koninkrijk voor Android of iPhone.",
   "/nl",
   true,
   "nl_NL",
@@ -25,10 +25,10 @@ export default function DutchHome() {
       <div className={s.heroInner}>
       <div className={s.heroCopy}>
       <p className={s.launch}><strong><i aria-hidden="true" />{nlLanding.launchPrimary}</strong><span>{nlLanding.launchSecondary}</span></p>
-      <h1>Het onderhoudsboekje <br />van je motor, <br /><span>op je telefoon.</span></h1>
+      <h1>Onderdelen op<br />kenteken.<br /><span>Digitaal logboek.</span></h1>
       <p className={s.lede}>{nlLanding.lede}</p>
       <div className={s.heroActions}><StoreBadges locale="nl" location="hero" /><a className={s.secondaryLink} href="#features">{nlLanding.explore} <span aria-hidden="true">↓</span></a></div>
-      <p className={s.marketAvailability}>De beschikbaarheid kan per store verschillen.</p>
+      <p className={s.marketAvailability}>Beschikbaar in Nederland en het Verenigd Koninkrijk.</p>
       <p className={s.heroNote}><strong>{nlLanding.freeNote}</strong><span><a href="#plans">{nlLanding.comparePlans}</a></span></p>
       </div>
       <HeroScreens phones={nlHeroPhones} locale="nl" />
@@ -112,7 +112,7 @@ export default function DutchHome() {
         <article className={s.freePlan}><p className={s.kicker}>{nlLanding.freePlanKicker}</p><h3>{nlLanding.freePlanTitle}</h3><p className={s.price}>€0 <span>{nlLanding.freePlanPriceSuffix}</span></p><ul className={s.mobilePlanBenefits}>{nlLanding.freePlanMobile.map(item => <li key={item}>{item}</li>)}</ul><ul className={s.desktopDetail}>{nlLanding.freePlanDesktop.map(item => <li key={item}>{item}</li>)}</ul><StoreBadges locale="nl" location="free-plan" /></article>
         <article className={s.plusPlan}><p className={s.kicker}>{nlLanding.plusPlanKicker}</p><h3>{nlLanding.plusPlanTitle}</h3><div className={s.storePrices}>
           <p>Google Play <strong>€4,79 per maand</strong></p>
-          <p>App Store <strong>€4,99 per maand</strong> t/m 29 december 2026<br />Vanaf 30 december 2026 betaal je €4,79 per maand.</p>
+          <p>App Store <strong>€4,79 per maand</strong></p>
         </div><ul>{nlLanding.plusPlanItems.map(item => <li key={item}>{item}</li>)}</ul><StoreBadges locale="nl" location="plus-plan" /><p className={s.planNote}>{nlLanding.plusPlanNote} <Link href="/app-terms#subscriptions">{nlLanding.subscriptionLink}</Link>.</p></article>
       </div>
     </section>
