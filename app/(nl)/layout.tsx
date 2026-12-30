@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 
 export default function DutchRootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="nl">
+    <html lang="nl-NL">
       <body>
         <SkipLink />
         <LanguageBanner />

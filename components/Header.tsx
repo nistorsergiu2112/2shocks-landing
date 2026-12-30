@@ -8,7 +8,7 @@ import { MarketSwitcher } from "./MarketSwitcher";
 const ukLinks = [
   ["How it works", "/#how-it-works"],
   ["Features", "/#features"],
-  ["Free & Plus", "/#plans"],
+  ["Standard & Plus", "/#plans"],
   ["Website privacy", "/privacy"],
   ["App privacy", "/app-privacy"],
   ["Website terms", "/terms"],
@@ -20,7 +20,7 @@ const ukLinks = [
 const nlLinks = [
   ["Hoe het werkt", "/nl#how-it-works"],
   ["Functies", "/nl#features"],
-  ["Free & Plus", "/nl#plans"],
+  ["Standaard & Plus", "/nl#plans"],
   ["Websiteprivacy", "/privacy"],
   ["App-privacy", "/app-privacy"],
   ["Websitevoorwaarden", "/terms"],

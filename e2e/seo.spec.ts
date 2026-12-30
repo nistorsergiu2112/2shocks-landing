@@ -1,11 +1,11 @@
 import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
-test("homepage explains the app, prioritises Free and exposes guides on mobile", async ({ page }) => {
+test("homepage explains the standard version and exposes guides on mobile", async ({ page }) => {
   await page.goto("/");
-  await expect(page).toHaveTitle("Motorbike Maintenance App UK & Service Log | 2Shocks");
-  await expect(page.locator("main")).toContainText("2Shocks is a motorbike maintenance app for UK riders.");
-  await expect(page.locator("#questions button").first()).toHaveText("Is 2Shocks free?+");
+  await expect(page).toHaveTitle("MOT test reminders and motorbike service log | 2Shocks");
+  await expect(page.locator("main")).toContainText("Get MOT test reminders and check available DVSA MOT test history");
+  await expect(page.locator("#questions button").first()).toHaveText("Can I use 2Shocks without paying?+");
   for (const slug of ["motorcycle-mot-history", "motorcycle-service-history", "motorcycle-service-plan"]) {
     await expect(page.locator(`#rider-guides a[href="/guides/${slug}"]`).first()).toBeVisible();
   }
@@ -14,8 +14,8 @@ test("homepage explains the app, prioritises Free and exposes guides on mobile",
 test("all guides have accessible tables, matching editorial dates and direct downloads", async ({ page }) => {
   for (const slug of ["motorcycle-mot-history", "motorcycle-service-history", "motorcycle-service-plan"]) {
     await page.goto(`/guides/${slug}`);
-    await expect(page.locator(".guide-byline time")).toHaveAttribute("datetime", "2026-12-03");
-    await expect(page.locator(".guide-byline time")).toHaveText("3 December 2026");
+    await expect(page.locator(".guide-byline time")).toHaveAttribute("datetime", "2026-12-30");
+    await expect(page.locator(".guide-byline time")).toHaveText("30 December 2026");
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     for (const region of await page.locator(".guide-table-scroll").all()) {
       await expect(region).toHaveAttribute("tabindex", "0");
@@ -36,7 +36,7 @@ test("all guides have accessible tables, matching editorial dates and direct dow
 test("the blank log remains usable at narrow widths and for printing", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 800 });
   await page.goto("/guides/motorcycle-service-history");
-  const log = page.getByRole("table", { name: "Blank service log — one row per completed job" });
+  const log = page.getByRole("table", { name: "Blank service log · one row per completed job" });
   await expect(log.locator("tbody tr")).toHaveCount(4);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.setViewportSize({ width: 794, height: 1123 });

@@ -40,6 +40,22 @@ for (const url of urls) {
   titles.add(doc.title);
   const image = doc.querySelector('meta[property="og:image"]').content;
   assert.equal(new URL(image).origin, origin);
+  assert.equal(doc.querySelector('meta[name="twitter:image"]')?.content, image);
+  const socialAlt = doc.querySelector('meta[property="og:image:alt"]')?.content;
+  assert.ok(socialAlt);
+  assert.equal(doc.querySelector('meta[name="twitter:image:alt"]')?.content, socialAlt);
+  const content = [...doc.querySelectorAll("body :not(script):not(style)")]
+    .flatMap(el => [...el.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent))
+    .concat(doc.title, ...[...doc.querySelectorAll("meta[content], [alt], [aria-label], [title], script[type='application/ld+json']")]
+      .map(el => el.content || el.alt || el.getAttribute("aria-label") || el.title || el.textContent))
+    .join("\n");
+  assert.doesNotMatch(content, /\b(?:free|gratis)\b|—|€4[.,]99|starting in the UK|UK.only|built for UK riders/i, url);
+  assert.doesNotMatch(content, /\bMOT\b(?! tests?\b)/, url);
+  if (path === "/nl") {
+    assert.match(image, /social-preview-nl\.png$/);
+    assert.match(socialAlt, /kenteken/);
+    assert.doesNotMatch(content, /\b(?:APK|MOT)\b/, url);
+  }
   await access(`out${new URL(image).pathname}`);
   for (const script of doc.querySelectorAll('script[type="application/ld+json"]')) JSON.parse(script.textContent);
   if (path.startsWith("/guides/")) {
@@ -83,7 +99,7 @@ for (const url of urls) {
     assert.ok(doc.querySelector('a[href="/nl"][hreflang="nl-NL"]'), `Missing NL market switch on ${url}`);
   }
   if (path === "/nl") {
-    assert.equal(doc.documentElement.lang, "nl", "Missing Dutch html lang on /nl");
+    assert.equal(doc.documentElement.lang, "nl-NL", "Missing Dutch html lang on /nl");
     assert.equal(doc.querySelector('meta[property="og:locale"]')?.content, "nl_NL");
     const copy = visibleCopy(doc);
     assert.doesNotMatch(copy, /\bRDW\b/i, "RDW must not appear on /nl");
@@ -91,7 +107,7 @@ for (const url of urls) {
     assert.doesNotMatch(copy, /\bMOT\b/, "MOT must not appear on /nl");
     assert.doesNotMatch(copy, /—/, "Em dashes must not appear on /nl");
     assert.ok(doc.querySelector(".market-pill"), "Missing market pill on /nl");
-    assert.ok(doc.querySelector("main").textContent.includes("De beschikbaarheid kan per store verschillen."));
+    assert.ok(doc.querySelector("main").textContent.includes("Beschikbaar in Nederland en het Verenigd Koninkrijk."));
     assert.ok(doc.querySelector("main").textContent.includes("00-XX-XX"));
     assert.ok(doc.querySelector("main").textContent.includes("kenteken"));
   }
@@ -117,10 +133,10 @@ for (const type of ["Organization", "WebSite", "WebPage", "MobileApplication"]) 
 assert.ok(home.querySelector('a[href="/guides/motorcycle-mot-history"]'));
 assert.ok(home.querySelector('a[href="/guides/motorcycle-service-history"]'));
 assert.ok(home.querySelector('a[href="/guides/motorcycle-service-plan"]'));
-assert.equal(home.title, "Motorbike Maintenance App UK & Service Log | 2Shocks");
-assert.ok(home.querySelector("main").textContent.includes("2Shocks is a motorbike maintenance app for UK riders."));
-assert.ok(home.querySelector("main").textContent.includes("Built for UK motorbike riders"));
-assert.ok(home.querySelector("main").textContent.includes("UK & Netherlands · Check your store for availability"));
+assert.equal(home.title, "MOT test reminders and motorbike service log | 2Shocks");
+assert.ok(home.querySelector("main").textContent.includes("Get MOT test reminders and check available DVSA MOT test history"));
+assert.ok(home.querySelector("main").textContent.includes("UK motorcycle maintenance"));
+assert.ok(home.querySelector("main").textContent.includes("Available in the UK and the Netherlands"));
 assert.ok(home.querySelector(".market-pill"));
 assert.equal(home.querySelectorAll('a[href*="testflight"], form').length, 0);
 const app = graph.find(node => node["@type"] === "MobileApplication");
@@ -131,6 +147,6 @@ assert.ok(!app.aggregateRating && !app.review);
 const nlHome = new JSDOM(await readFile("out/nl.html", "utf8")).window.document;
 const nlGraph = JSON.parse(nlHome.querySelector('script[type="application/ld+json"]').textContent)["@graph"];
 assert.ok(nlGraph.some(node => node.inLanguage === "nl-NL"));
-assert.equal(nlHome.title, "Onderhoudsboekje, kenteken en passende onderdelen | 2Shocks");
+assert.equal(nlHome.title, "Motoronderdelen op kenteken en onderhoudsboekje | 2Shocks");
 assert.ok(nlHome.querySelector("main").textContent.includes("digitaal onderhoudsboekje") || nlHome.querySelector("main").textContent.includes("onderhoudsboekje"));
 console.log("PASS robots, structured data, social assets, internal links/anchors and Google Play and App Store links");
