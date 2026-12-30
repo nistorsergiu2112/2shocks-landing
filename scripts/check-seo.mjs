@@ -9,7 +9,7 @@ const playUrl = "https://play.google.com/store/apps/details?id=com.twoshocks.app
 const appStoreUrl = "https://apps.apple.com/app/2shocks-motorbike-maintenance/id6823775741";
 const sitemap = new JSDOM(await readFile("out/sitemap.xml", "utf8"), { contentType: "text/xml" });
 const urls = [...sitemap.window.document.querySelectorAll("loc")].map(node => node.textContent);
-assert.equal(urls.length, 12);
+assert.equal(urls.length, 15);
 assert.equal(new Set(urls).size, urls.length, "Duplicate sitemap URLs");
 const exportedPages = (await readdir("out", { recursive: true })).filter(path => path.endsWith(".html") && !["404.html", "404/index.html", "_not-found.html", "nl/index.html"].includes(path));
 assert.deepEqual(new Set(urls.map(url => new URL(url).pathname)), new Set(exportedPages.map(path => path === "index.html" ? "/" : `/${path.slice(0, -5)}`)), "Exported routes and sitemap must agree");
@@ -60,6 +60,12 @@ for (const url of urls) {
   for (const script of doc.querySelectorAll('script[type="application/ld+json"]')) JSON.parse(script.textContent);
   if (path.startsWith("/guides/")) {
     const date = doc.querySelector(".guide-byline time");
+    const article = [...doc.querySelectorAll('script[type="application/ld+json"]')]
+      .flatMap(script => JSON.parse(script.textContent)).find(node => node["@type"] === "Article");
+    assert.equal(article.mainEntityOfPage, url);
+    assert.equal(article.headline, doc.querySelector("h1").textContent);
+    assert.equal(article.dateModified, date.dateTime);
+    assert.equal(article.author.name, "2Shocks");
     const entry = [...sitemap.window.document.querySelectorAll("url")].find(node => node.querySelector("loc").textContent === url);
     assert.equal(date.dateTime, entry.querySelector("lastmod").textContent, `Guide/sitemap dates disagree: ${url}`);
     assert.ok(doc.querySelector('a[data-store-location="guide"]'), `Missing guide download: ${url}`);

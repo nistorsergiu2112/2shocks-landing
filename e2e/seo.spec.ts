@@ -1,3 +1,4 @@
+import { guides } from "../data/guides";
 import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
@@ -6,13 +7,13 @@ test("homepage explains the standard version and exposes guides on mobile", asyn
   await expect(page).toHaveTitle("MOT test reminders and motorbike service log | 2Shocks");
   await expect(page.locator("main")).toContainText("Get MOT test reminders and check available DVSA MOT test history");
   await expect(page.locator("#questions button").first()).toHaveText("Can I use 2Shocks without paying?+");
-  for (const slug of ["motorcycle-mot-history", "motorcycle-service-history", "motorcycle-service-plan"]) {
+  for (const { slug } of guides) {
     await expect(page.locator(`#rider-guides a[href="/guides/${slug}"]`).first()).toBeVisible();
   }
 });
 
 test("all guides have accessible tables, matching editorial dates and direct downloads", async ({ page }) => {
-  for (const slug of ["motorcycle-mot-history", "motorcycle-service-history", "motorcycle-service-plan"]) {
+  for (const { slug } of guides) {
     await page.goto(`/guides/${slug}`);
     await expect(page.locator(".guide-byline time")).toHaveAttribute("datetime", "2026-12-30");
     await expect(page.locator(".guide-byline time")).toHaveText("30 December 2026");

@@ -34,7 +34,10 @@ export const homeSchema = {
     { "@type": "Organization", "@id": `${siteUrl}/#organization`, name: "2Shocks", legalName: legalEntity.name, url: `${siteUrl}/`, logo: `${siteUrl}/brand/2shocks-symbol-512.png`, email: contact.email },
     { "@type": "WebSite", "@id": `${siteUrl}/#website`, name: "2Shocks", alternateName: ["2shocks.com", "2 Shocks"], url: `${siteUrl}/`, inLanguage: ["en-GB", "nl-NL"], publisher: { "@id": `${siteUrl}/#organization` } },
     { "@type": "WebPage", "@id": `${siteUrl}/#webpage`, url: `${siteUrl}/`, name: "MOT test reminders and motorbike service log | 2Shocks", isPartOf: { "@id": `${siteUrl}/#website` }, about: { "@id": `${siteUrl}/#app` }, inLanguage: "en-GB" },
-    { "@type": "MobileApplication", "@id": `${siteUrl}/#app`, name: "2Shocks", operatingSystem: "Android, iOS", downloadUrl: [googlePlayUrl, appStoreUrl], installUrl: [googlePlayUrl, appStoreUrl], applicationCategory: "UtilitiesApplication", url: `${siteUrl}/`, description: "Your motorbike’s service book, on your phone. Available on Google Play for Android and on the App Store for iPhone in the UK and the Netherlands. Keep private service history, available MOT test records, mileage and maintenance plans together.", publisher: { "@id": `${siteUrl}/#organization` } },
+    { "@type": "MobileApplication", "@id": `${siteUrl}/#app`, name: "2Shocks", operatingSystem: "Android, iOS", downloadUrl: [googlePlayUrl, appStoreUrl], installUrl: [googlePlayUrl, appStoreUrl], applicationCategory: "UtilitiesApplication",
+      featureList: ["Motorcycle service history", "MOT test reminders", "Parts matching", "Garage sheets"],
+      offers: { "@type": "Offer", name: "2Shocks Standard", price: "0", priceCurrency: "GBP", url: `${siteUrl}/#plans` },
+      url: `${siteUrl}/`, description: "Your motorbike’s service book, on your phone. Available on Google Play for Android and on the App Store for iPhone in the UK and the Netherlands. Keep private service history, available MOT test records, mileage and maintenance plans together.", publisher: { "@id": `${siteUrl}/#organization` } },
   ],
 };
 
@@ -44,6 +47,9 @@ export const nlHomeSchema = {
     { "@type": "Organization", "@id": `${siteUrl}/#organization`, name: "2Shocks", legalName: legalEntity.name, url: `${siteUrl}/`, logo: `${siteUrl}/brand/2shocks-symbol-512.png`, email: contact.email },
     { "@type": "WebSite", "@id": `${siteUrl}/#website`, name: "2Shocks", alternateName: ["2shocks.com", "2 Shocks"], url: `${siteUrl}/`, inLanguage: ["en-GB", "nl-NL"], publisher: { "@id": `${siteUrl}/#organization` } },
     { "@type": "WebPage", "@id": `${siteUrl}/nl#webpage`, url: `${siteUrl}/nl`, name: "Motoronderdelen op kenteken en onderhoudsboekje | 2Shocks", isPartOf: { "@id": `${siteUrl}/#website` }, about: { "@id": `${siteUrl}/#app` }, inLanguage: "nl-NL" },
-    { "@type": "MobileApplication", "@id": `${siteUrl}/#app`, name: "2Shocks", operatingSystem: "Android, iOS", downloadUrl: [googlePlayUrl, appStoreUrl], installUrl: [googlePlayUrl, appStoreUrl], applicationCategory: "UtilitiesApplication", url: `${siteUrl}/nl`, inLanguage: "en", description: "Het digitale onderhoudsboekje van je motor, op je telefoon. Bekijk onderdelensuggesties en beschikbare Nederlandse voertuigdata en houd je eigen onderhoud bij. Voor Android en iPhone.", publisher: { "@id": `${siteUrl}/#organization` } },
+    { "@type": "MobileApplication", "@id": `${siteUrl}/#app`, name: "2Shocks", operatingSystem: "Android, iOS", downloadUrl: [googlePlayUrl, appStoreUrl], installUrl: [googlePlayUrl, appStoreUrl], applicationCategory: "UtilitiesApplication",
+      featureList: ["Digitaal onderhoudsboekje", "Onderdelensuggesties", "Onderhoudsplannen"],
+      offers: { "@type": "Offer", name: "2Shocks Standard", price: "0", priceCurrency: "EUR", url: `${siteUrl}/nl#plans` },
+      url: `${siteUrl}/nl`, inLanguage: "en", description: "Het digitale onderhoudsboekje van je motor, op je telefoon. Bekijk onderdelensuggesties en beschikbare Nederlandse voertuigdata en houd je eigen onderhoud bij. Voor Android en iPhone.", publisher: { "@id": `${siteUrl}/#organization` } },
   ],
 };
