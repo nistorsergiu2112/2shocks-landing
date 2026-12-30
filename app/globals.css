@@ -236,3 +236,11 @@ button:disabled { cursor: not-allowed; }
 .site-footer .app-store-badge span { color: #c6c6ce; }
 .site-footer .store-badges { margin: 16px 0; }
 @media (max-width: 600px) { .store-badges { justify-content: center; } }
+
+/* Keep long Dutch compounds intact on narrow phones. */
+.guide-page:lang(nl) .legal-hero h1 {
+  font-size: clamp(30px, 9.7vw, 72px);
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+.guide-page:lang(nl) .legal-content { overflow-wrap: anywhere; }

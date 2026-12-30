@@ -9,7 +9,7 @@ const playUrl = "https://play.google.com/store/apps/details?id=com.twoshocks.app
 const appStoreUrl = "https://apps.apple.com/app/2shocks-motorbike-maintenance/id6823775741";
 const sitemap = new JSDOM(await readFile("out/sitemap.xml", "utf8"), { contentType: "text/xml" });
 const urls = [...sitemap.window.document.querySelectorAll("loc")].map(node => node.textContent);
-assert.equal(urls.length, 15);
+assert.equal(urls.length, 21);
 assert.equal(new Set(urls).size, urls.length, "Duplicate sitemap URLs");
 const exportedPages = (await readdir("out", { recursive: true })).filter(path => path.endsWith(".html") && !["404.html", "404/index.html", "_not-found.html", "nl/index.html"].includes(path));
 assert.deepEqual(new Set(urls.map(url => new URL(url).pathname)), new Set(exportedPages.map(path => path === "index.html" ? "/" : `/${path.slice(0, -5)}`)), "Exported routes and sitemap must agree");
@@ -51,17 +51,25 @@ for (const url of urls) {
     .join("\n");
   assert.doesNotMatch(content, /\b(?:free|gratis)\b|—|€4[.,]99|starting in the UK|UK.only|built for UK riders/i, url);
   assert.doesNotMatch(content, /\bMOT\b(?! tests?\b)/, url);
-  if (path === "/nl") {
+  if (path === "/nl" || path.startsWith("/nl/gidsen/")) {
     assert.match(image, /social-preview-nl\.png$/);
     assert.match(socialAlt, /kenteken/);
     assert.doesNotMatch(content, /\b(?:APK|MOT)\b/, url);
   }
   await access(`out${new URL(image).pathname}`);
   for (const script of doc.querySelectorAll('script[type="application/ld+json"]')) JSON.parse(script.textContent);
-  if (path.startsWith("/guides/")) {
+  if (path.startsWith("/guides/") || path.startsWith("/nl/gidsen/")) {
     const date = doc.querySelector(".guide-byline time");
     const article = [...doc.querySelectorAll('script[type="application/ld+json"]')]
       .flatMap(script => JSON.parse(script.textContent)).find(node => node["@type"] === "Article");
+    if (path.startsWith("/nl/gidsen/")) {
+      const pair = landingAlternates(doc);
+      assert.equal(pair["nl-NL"], url);
+      assert.ok(urls.includes(pair["en-GB"]));
+      const uk = new JSDOM(await readFile("out" + new URL(pair["en-GB"]).pathname + ".html", "utf8"));
+      assert.deepEqual(landingAlternates(uk.window.document), pair);
+    }
+    assert.equal(article.inLanguage, doc.documentElement.lang);
     assert.equal(article.mainEntityOfPage, url);
     assert.equal(article.headline, doc.querySelector("h1").textContent);
     assert.equal(article.dateModified, date.dateTime);
@@ -78,7 +86,7 @@ for (const url of urls) {
   const downloadLocations = ["footer"];
   if (path === "/" || path === "/nl") downloadLocations.push("hero", "free-plan", "plus-plan", "closing");
   if (path === "/guides") downloadLocations.push("guide-index");
-  if (path.startsWith("/guides/")) downloadLocations.push("guide");
+  if (path.startsWith("/guides/") || path.startsWith("/nl/gidsen/")) downloadLocations.push("guide");
   if (path === "/support") downloadLocations.push("support");
   for (const location of downloadLocations) {
     const playLink = doc.querySelector(`a[href="${playUrl}"][data-store-location="${location}"]`);
@@ -104,7 +112,7 @@ for (const url of urls) {
     assert.ok(doc.querySelector('a[href="/"][hreflang="en-GB"]'), `Missing UK market switch on ${url}`);
     assert.ok(doc.querySelector('a[href="/nl"][hreflang="nl-NL"]'), `Missing NL market switch on ${url}`);
   }
-  if (path === "/nl") {
+  if (path === "/nl" || path.startsWith("/nl/gidsen/")) {
     assert.equal(doc.documentElement.lang, "nl-NL", "Missing Dutch html lang on /nl");
     assert.equal(doc.querySelector('meta[property="og:locale"]')?.content, "nl_NL");
     const copy = visibleCopy(doc);
@@ -113,8 +121,8 @@ for (const url of urls) {
     assert.doesNotMatch(copy, /\bMOT\b/, "MOT must not appear on /nl");
     assert.doesNotMatch(copy, /—/, "Em dashes must not appear on /nl");
     assert.ok(doc.querySelector(".market-pill"), "Missing market pill on /nl");
-    assert.ok(doc.querySelector("main").textContent.includes("Beschikbaar in Nederland en het Verenigd Koninkrijk."));
-    assert.ok(doc.querySelector("main").textContent.includes("00-XX-XX"));
+    if (path === "/nl") assert.ok(doc.querySelector("main").textContent.includes("Beschikbaar in Nederland en het Verenigd Koninkrijk."));
+    if (path === "/nl") assert.ok(doc.querySelector("main").textContent.includes("00-XX-XX"));
     assert.ok(doc.querySelector("main").textContent.includes("kenteken"));
   }
   for (const link of doc.querySelectorAll('a[href^="/"]')) {
@@ -153,6 +161,12 @@ assert.ok(!app.aggregateRating && !app.review);
 const nlHome = new JSDOM(await readFile("out/nl.html", "utf8")).window.document;
 const nlGraph = JSON.parse(nlHome.querySelector('script[type="application/ld+json"]').textContent)["@graph"];
 assert.ok(nlGraph.some(node => node.inLanguage === "nl-NL"));
+const guideIndex = new JSDOM(await readFile("out/guides.html", "utf8")).window.document;
+for (const url of urls.filter(url => /\/(guides|gidsen)\//.test(url))) {
+  const path = new URL(url).pathname;
+  if (path.startsWith("/guides/")) assert.equal(guideIndex.querySelectorAll(`main a[href="${path}"]`).length, 1, path);
+  assert.ok((path.startsWith("/nl/") ? nlHome : home).querySelector(`main a[href="${path}"]`), path);
+}
 assert.equal(nlHome.title, "Motoronderdelen op kenteken en onderhoudsboekje | 2Shocks");
 assert.ok(nlHome.querySelector("main").textContent.includes("digitaal onderhoudsboekje") || nlHome.querySelector("main").textContent.includes("onderhoudsboekje"));
 console.log("PASS robots, structured data, social assets, internal links/anchors and Google Play and App Store links");

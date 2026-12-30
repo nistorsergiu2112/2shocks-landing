@@ -7,8 +7,8 @@ export const editorialDates = {
   accountDeletion: "2026-10-20",
 } as const;
 
-export function formatEditorialDate(date: string) {
-  return new Intl.DateTimeFormat("en-GB", {
+export function formatEditorialDate(date: string, locale = "en-GB") {
+  return new Intl.DateTimeFormat(locale, {
     day: "numeric", month: "long", year: "numeric", timeZone: "UTC",
   }).format(new Date(`${date}T00:00:00Z`));
 }

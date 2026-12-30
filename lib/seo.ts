@@ -7,6 +7,12 @@ export const marketLanguages = {
   "x-default": `${siteUrl}/`,
 } as const;
 
+const guidePairs = [
+  ["/guides/motorcycle-service-quote", "/nl/gidsen/offerte-motoronderhoud"],
+  ["/guides/motorcycle-service-history", "/nl/gidsen/digitaal-onderhoudsboekje-motor"],
+  ["/guides/motorcycle-parts-by-registration", "/nl/gidsen/motoronderdelen-op-kenteken"],
+];
+
 export function pageMetadata(title: string, description: string, path: string, absolute = false, locale: "en_GB" | "nl_NL" = "en_GB"): Metadata {
   const url = new URL(path, siteUrl).href;
   const socialTitle = absolute ? title : `${title} | 2Shocks`;
@@ -19,7 +25,9 @@ export function pageMetadata(title: string, description: string, path: string, a
       ? "2Shocks voor Android en iPhone. Vind passende onderdelen op kenteken en houd je digitale onderhoudsboekje bij."
       : "2Shocks for Android and iPhone. MOT test reminders and DVSA MOT test history for UK bikes. Available in the UK and the Netherlands.",
   }];
-  const languages = path === "/" || path === "/nl" ? marketLanguages : undefined;
+  const pair = guidePairs.find(paths => paths.includes(path));
+  const languages = pair ? { "en-GB": siteUrl + pair[0], "nl-NL": siteUrl + pair[1] }
+    : path === "/" || path === "/nl" ? marketLanguages : undefined;
   return {
     title: absolute ? { absolute: title } : title, description,
     alternates: { canonical: url, ...(languages ? { languages } : {}) },

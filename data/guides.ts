@@ -9,6 +9,7 @@ export type GuideSection = {
 };
 
 export type Guide = {
+  enquiry?: boolean;
   slug: string;
   title: string;
   description: string;
@@ -40,7 +41,7 @@ export const guides: Guide[] = [
             ["Service plan", "Work and questions you want to discuss with a garage.", "Completed maintenance, an agreed price or a confirmed booking."],
           ],
         },
-        links: [{ label: "Keep a motorcycle service history alongside the MOT test record", href: "/guides/motorcycle-service-history" }],
+        links: [{ label: "Take the used bike paperwork checklist to a viewing", href: "/guides/used-motorcycle-service-records" }, { label: "Keep a motorcycle service history alongside the MOT test record", href: "/guides/motorcycle-service-history" }],
       },
       {
         title: "Questions to take to the garage",
@@ -143,6 +144,7 @@ export const guides: Guide[] = [
       },
       {
         title: "Review the enquiry, then agree the visit directly",
+        links: [{ href: "/guides/motorcycle-service-quote", label: "Draft and print an itemised quote request" }],
         paragraphs: ["Choose the garage, check the recipient and review the information you are sharing. Ask about availability, the proposed scope and the price. Sending an enquiry does not establish that it arrived, that the garage accepted the job or that a visit is booked.", "After the work, record what was actually completed with the date, mileage and evidence. Leave declined, deferred or unanswered items in the plan rather than copying them into your completed history."],
       },
       {
@@ -256,11 +258,102 @@ export const guides: Guide[] = [
             ["Quote", "Please include parts and labour and let me know whether you will supply the filter."],
           ],
         },
-        links: [{ href: "/guides/motorcycle-service-plan", label: "Prepare a service plan and garage sheet" }],
+        links: [{ href: "/guides/motorcycle-parts-cost", label: "Calculate the cost of the parts on your list" }, { href: "/guides/motorcycle-service-plan", label: "Prepare a service plan and garage sheet" }],
       },
       {
         title: "Can I order parts through 2Shocks?",
         paragraphs: ["2Shocks helps you prepare the enquiry. You send it through your own email app and agree the exact part, price and appointment directly with the garage. Saving a shortlist places no order."],
+      },
+    ],
+  },
+
+  {
+    slug: "motorcycle-service-quote",
+    title: "Request a motorcycle service quote",
+    description: "Draft a message for a motorcycle garage. Include the bike, mileage and work you want priced, then download or print your enquiry.",
+    updatedAt: "2026-12-30",
+    enquiry: true,
+    sections: [
+      {
+        title: "What should I ask the garage?",
+        paragraphs: [
+          "Give the workshop your model, year, current mileage and the work you want priced. If you have a question about a symptom, describe when it happens and ask what the initial inspection will cost. Leave the diagnosis to the garage.",
+          "For example, “My 2021 CB500F has done 12,400 miles. Could you quote for an oil and filter change? I also hear a rattle on a cold start. Please price the investigation separately and call before replacing anything.”",
+        ],
+        links: [{ href: "/guides/motorcycle-service-plan", label: "Build a list of work from your service records" }],
+      },
+      {
+        title: "How do I compare two replies?",
+        paragraphs: ["Suppose one garage replies “£95 including oil and labour” and another replies “£115 including oil, filter, labour and disposal”. These are invented examples. Before comparing totals, ask the first garage whether the filter and disposal are included and check the VAT basis of both figures."],
+        checklist: ["Are both quotes for the same work and parts?", "Is a diagnostic fee separate?", "Who supplies the parts and confirms they fit?", "What would trigger a call for approval before the bill changes?"],
+        links: [{ href: "/guides/motorcycle-parts-cost", label: "Check what a retail parts estimate covers" }],
+      },
+      {
+        title: "How do I send the request?",
+        paragraphs: ["Open the downloaded text, review it and paste it into your own email. Check the recipient and agree a date directly with the garage. Downloading this draft does not contact a workshop or book a visit.",
+          "To keep the plan with your bike, use the standard version of 2Shocks to prepare a garage sheet, find nearby garages and review an enquiry in your email app. Once the job is done, add a separate entry with the actual mileage and work on the invoice."],
+      },
+    ],
+  },
+  {
+    slug: "motorcycle-parts-cost",
+    title: "Motorcycle oil and filter cost calculator",
+    description: "Calculate the cost of whole bottles of oil and a filter. See what to confirm before comparing a parts estimate with a garage quote.",
+    updatedAt: "2026-12-30",
+    sections: [
+      {
+        title: "How do I add up a parts list?",
+        paragraphs: ["Multiply the number of packs you need to buy by the price per pack, then add the priced items. Keep a separate list of anything without a price. Check quantity and specification with the workshop for your exact bike before using any figures."],
+        table: {
+          caption: "Illustrative shopping list in pounds, using invented prices and quantities",
+          headers: ["Item", "What you would buy", "Subtotal"],
+          rows: [
+            ["Oil", "If the list calls for 2.4 litres and only 1 litre bottles are available, buy 3 at £12 each.", "£36"],
+            ["Filter", "One at £9, subject to fitment confirmation.", "£9"],
+            ["Washer", "Price still to confirm.", "Unknown"],
+            ["Priced items", "Three bottles and one filter.", "£45"],
+          ],
+        },
+      },
+      {
+        title: "Why does pack size matter?",
+        paragraphs: ["Pricing only 2.4 litres at £12 per litre gives £28.80. Buying three bottles costs £36. In this example the difference is £7.20 before you even add the filter. A workshop using bulk supplies may bill differently.",
+          "The £45 subtotal excludes labour and other charges. The washer is still unpriced. Check whether VAT and delivery are included. Write down the supplier, date and part reference so you can compare the same item later."],
+      },
+      {
+        title: "Can I take my own parts to a garage?",
+        paragraphs: ["Ask first. A useful question is “Will you fit parts I supply, and how would that affect the price and responsibility if a part is wrong?” Keep the garage’s reply with the quote.",
+          "In 2Shocks, confirm the bike and review available catalogue suggestions. Save the references you want to discuss and add them to your garage sheet. The garage can confirm fitment and the full price."],
+        links: [{ href: "/guides/motorcycle-parts-by-registration", label: "Resolve competing catalogue matches" }, { href: "/guides/motorcycle-service-quote", label: "Draft a request for an itemised quote" }],
+      },
+    ],
+  },
+  {
+    slug: "used-motorcycle-service-records",
+    title: "Checking a used motorbike’s service records",
+    description: "Use a seller’s paperwork, mileage and MOT test history to spot gaps. Take a printable checklist and see how to record work done at home.",
+    updatedAt: "2026-12-30",
+    sections: [
+      {
+        title: "What should I ask the seller to bring?",
+        paragraphs: ["Ask for the service book, dated invoices and notes for work the owner did themselves. Before viewing, check the available MOT test history using the registration. At the viewing, put all the records in date order."],
+        checklist: ["Match the motorcycle details on each document to the bike being sold.", "Write down each date, odometer reading and unit. Flag changes between miles and kilometres.", "Pair each claimed repair with the strongest evidence available.", "Ask what happened after any repeated advisory and whether there is a workshop record.", "List unanswered questions to discuss with a qualified workshop."],
+        links: [{ href: "/guides/motorcycle-mot-history", label: "Check the official test history" }],
+      },
+      {
+        title: "Does a receipt prove a part was fitted?",
+        paragraphs: ["A receipt shows a purchase. Ask who fitted the part, when and at what mileage. This fictional timeline shows how to keep the different kinds of evidence separate."],
+        table: {
+          caption: "A buyer’s notes for one used motorcycle",
+          headers: ["Evidence", "What to write down"],
+          rows: [["March · 8,100 miles", "Test record shows the mileage. There is no service invoice for this date."], ["May · filter receipt", "Filter purchased. Ask whether it was fitted and who did the work."], ["June · 8,700 miles", "Seller reports a home oil change. Record it as the seller’s account."], ["September · 9,500 miles", "Workshop invoice lists a new rear tyre. Keep the invoice reference."]],
+        },
+      },
+      {
+        title: "What goes in my own service book after purchase?",
+        paragraphs: ["Start with the handover date and mileage. Keep the seller’s statements clearly labelled and store the paperwork separately. Unknown dates can stay unknown. A record alone cannot establish the motorcycle’s condition.",
+          "Entering the plate in 2Shocks does not transfer a previous rider’s private entries. Start your own record and put anything you still want checked in a service plan. When selling, export records you need before removing the bike and review any documents for personal details before sharing."],
+        links: [{ href: "/guides/motorcycle-service-history", label: "Download the service log for your bike" }],
       },
     ],
   },

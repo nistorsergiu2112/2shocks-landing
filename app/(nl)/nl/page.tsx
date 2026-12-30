@@ -1,3 +1,4 @@
+import { nlGuides } from "@/data/nl-guides";
 import { StoreBadges } from "@/components/StoreBadges";
 import { HeroScreens } from "@/components/HeroScreens";
 import Link from "next/link";
@@ -114,6 +115,14 @@ export default function DutchHome() {
           <p>Google Play <strong>€4,79 per maand</strong></p>
           <p>App Store <strong>€4,79 per maand</strong></p>
         </div><ul>{nlLanding.plusPlanItems.map(item => <li key={item}>{item}</li>)}</ul><StoreBadges locale="nl" location="plus-plan" /><p className={s.planNote}>{nlLanding.plusPlanNote} <Link href="/app-terms#subscriptions">{nlLanding.subscriptionLink}</Link>.</p></article>
+      </div>
+    </section>
+
+    <section className={`${s.section} ${s.intro}`} id="gidsen">
+      <p className={s.kicker}>Motorgidsen</p>
+      <h2>Van de laatste beurt<br /><span>naar je volgende afspraak.</span></h2>
+      <div className={`${s.facts} ${s.guideLinks}`}>
+        {nlGuides.map(guide => <article key={guide.slug}><h3><Link href={`/nl/gidsen/${guide.slug}`}>{guide.title}</Link></h3><p>{guide.description}</p><Link className={s.inlineLink} href={`/nl/gidsen/${guide.slug}`}>Lees de gids <span aria-hidden="true">↗</span></Link></article>)}
       </div>
     </section>
 
